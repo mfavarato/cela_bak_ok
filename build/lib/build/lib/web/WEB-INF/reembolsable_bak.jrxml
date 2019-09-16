@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="reembolsable" pageWidth="595" pageHeight="842" columnWidth="570" leftMargin="13" rightMargin="12" topMargin="20" bottomMargin="20" uuid="d1a6c074-3c71-44e5-8c22-53fcb5a615fc">
+	<property name="ireport.zoom" value="1.5"/>
+	<property name="ireport.x" value="208"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="desde" class="java.util.Date"/>
+	<parameter name="hasta" class="java.util.Date"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT
+ c.descripcion AS centro,
+ r.descripcion AS room,
+ f.descripcion AS floor,
+ t.ticketId,
+ t.fecFin,
+ e.nomPro,
+ a.canped,
+ e.cosuni
+FROM ticket_actividad a
+INNER JOIN  ticket t ON t.ticketId = a.ticketId
+INNER JOIN  ptovta p ON t.ptoVta_ptoVtaId = p.ptoVtaId
+INNER JOIN  centro c ON c.centroId = p.centro_centroId
+INNER JOIN  room   r ON r.roomId = p.room_roomId
+INNER JOIN  floor  f on f.floorId = p.floor_floorId
+INNER JOIN  tipserv_material m ON m.tipservId = a.tipServId
+INNER JOIN  exi_maepro e ON  e.codpro = m.codprod
+WHERE t.fecFin >= $P{desde} AND t.fecFin <= $P{hasta}
+ORDER BY 1,2,3]]>
+	</queryString>
+	<field name="centro" class="java.lang.String"/>
+	<field name="room" class="java.lang.String"/>
+	<field name="floor" class="java.lang.String"/>
+	<field name="ticketId" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="fecFin" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nomPro" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="canped" class="java.lang.Float">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="cosuni" class="java.lang.Float">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<variable name="subtot" class="java.lang.Float">
+		<variableExpression><![CDATA[$F{canped}*$F{cosuni}]]></variableExpression>
+	</variable>
+	<variable name="total" class="java.lang.Float" calculation="Sum">
+		<variableExpression><![CDATA[$V{subtot}]]></variableExpression>
+	</variable>
+	<variable name="tot_aux" class="java.lang.Float">
+		<variableExpression><![CDATA[]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="3" splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="41" splitType="Stretch">
+			<staticText>
+				<reportElement x="197" y="4" width="179" height="20" uuid="24762376-2480-46e9-a89d-ae52628a08da"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[REPORTE  REEMBOLSABLE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="183" y="21" width="33" height="20" uuid="24643bd7-eff6-4410-8dc6-7cc1c5ac7046"/>
+				<text><![CDATA[Del:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="293" y="21" width="28" height="20" uuid="55f8cfb4-1afe-405d-bc9b-2178a60f3838"/>
+				<text><![CDATA[Al:]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yy" isBlankWhenNull="true">
+				<reportElement x="215" y="21" width="66" height="20" uuid="c25fa529-20d2-49e6-ab18-9ed10a83ad87"/>
+				<textFieldExpression><![CDATA[$P{desde}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yy" isBlankWhenNull="true">
+				<reportElement x="321" y="21" width="56" height="20" uuid="0ca1b14b-6554-43f8-986e-58cdaf95ffcb"/>
+				<textFieldExpression><![CDATA[$P{hasta}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="26" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="3" width="164" height="20" backcolor="#CCCCCC" uuid="aa34fffa-61ae-45b1-863f-7d49fe77ef03"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Centro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="165" y="3" width="73" height="20" backcolor="#CCCCCC" uuid="d355539a-9dfb-41e5-917f-ee5a2689a221"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cliente]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="239" y="3" width="51" height="20" backcolor="#CCCCCC" uuid="6b1b779e-584a-4654-98bb-cb27b4cf2297"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Marca]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="291" y="3" width="33" height="20" backcolor="#CCCCCC" uuid="5ccfe125-cc54-4fb4-8ae9-9fb64644909e"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Ticket]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="325" y="3" width="50" height="20" backcolor="#CCCCCC" uuid="6bc63c2e-dbec-4a0b-85c3-414c1546a3cd"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="376" y="3" width="139" height="20" backcolor="#CCCCCC" uuid="2c0e1845-1de0-43d5-8c1b-d3fd49fb7527"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Material]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="516" y="3" width="54" height="20" backcolor="#CCCCCC" uuid="546992ea-dd97-4ae7-b155-45c0b77e5fef"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Importe S/]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="165" height="20" uuid="9c5e5756-f46a-4f5c-93ce-27db00f88d62"/>
+				<textFieldExpression><![CDATA[$F{centro}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="164" y="0" width="78" height="20" uuid="352f5824-24ed-4aa1-8f55-0e8c9935342c"/>
+				<textFieldExpression><![CDATA[$F{room}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="240" y="0" width="53" height="20" uuid="9997eb61-02db-4e4a-891b-fbd2449454ad"/>
+				<textFieldExpression><![CDATA[$F{floor}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="293" y="0" width="23" height="20" uuid="0bcee2cb-5ab0-426b-8b61-a9d2e542dbf9"/>
+				<textFieldExpression><![CDATA[$F{ticketId}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yy">
+				<reportElement x="316" y="0" width="60" height="20" uuid="adbc6d1f-0c41-49c6-8c23-9d75c958d96a"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{fecFin}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="376" y="0" width="139" height="20" uuid="1d26c95c-1137-48ec-a969-db30848a0a11"/>
+				<textFieldExpression><![CDATA[$F{nomPro}]]></textFieldExpression>
+			</textField>
+			<textField pattern=" #,##0.00" isBlankWhenNull="true">
+				<reportElement isPrintRepeatedValues="false" x="515" y="0" width="55" height="20" uuid="d5a24106-247f-4392-a1fe-7b5f4176cd6a"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$V{subtot}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="89" splitType="Stretch">
+			<textField pattern=" #,##0.00" isBlankWhenNull="true">
+				<reportElement isPrintRepeatedValues="false" x="487" y="1" width="83" height="20" uuid="8b2d62d3-7a2b-4ff1-ad8f-b944884ac568"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$V{total}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="416" y="1" width="71" height="20" uuid="7cb38e16-2714-4691-8de3-78063c60b1ed"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Sub Total]]></text>
+			</staticText>
+			<subreport>
+				<reportElement x="0" y="30" width="281" height="59" uuid="a71ae973-dabe-4e43-b36f-4c7149f9df1a"/>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<returnValue subreportVariable="tot_aux" toVariable="tot_aux"/>
+				<subreportExpression><![CDATA["sub_aux.jasper"]]></subreportExpression>
+			</subreport>
+			<textField evaluationTime="Report" pattern="#,##0.00">
+				<reportElement isPrintRepeatedValues="false" x="0" y="1" width="52" height="20" uuid="d90170dc-a879-4b47-9965-84b5d5878979"/>
+				<textFieldExpression><![CDATA[$V{tot_aux}]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="316" y="25" width="250" height="64" uuid="5803d48e-f581-4630-8744-2e244b369c06"/>
+				<subreportParameter name="del">
+					<subreportParameterExpression><![CDATA[$P{desde}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="al">
+					<subreportParameterExpression><![CDATA[$P{hasta}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["sub_reembolsable.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</summary>
+</jasperReport>

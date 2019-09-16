@@ -1,0 +1,16 @@
+<%-- any content can be specified here e.g.: --%>
+<%@ page pageEncoding="ISO-8859-1" %>
+<script type="text/javascript" src="<c:out value="${pageContext.request.contextPath}" />/js/prototype/prototype.js" ></script>
+<script type="text/javascript" src="<c:out value="${pageContext.request.contextPath}" />/js/table/tableH.js" ></script>
+<script type="text/javascript" src="<c:out value="${pageContext.request.contextPath}" />/js/lightbox/lightbox.js" ></script>
+<script type="text/javascript" src="<c:out value="${pageContext.request.contextPath}" />/js/spry/SpryValidationTextField.js" ></script>
+<script type="text/javascript" src="<c:out value="${pageContext.request.contextPath}" />/js/extras/inactiva.js" ></script>
+<script type="text/javascript" src="<c:out value="${pageContext.request.contextPath}" />/js/extras/utiles.js"  charset="UTF-8" ></script>
+<%-- jQuery 3.3.1 --%>
+<script type="text/javascript" src="<c:out value="${pageContext.request.contextPath}" />/js/jquery/jquery-3.3.1.min.js"></script>         
+<script type="text/javascript" src="<c:out value="${pageContext.request.contextPath}" />/js/tablesorter2_17_8/js/jquery.tablesorter.min.js"></script>         
+<script type="text/javascript" src="<c:out value="${pageContext.request.contextPath}" />/js/tablesorter2_17_8/js/jquery.tablesorter.widgets.min.js"></script> 
+<script type="text/javascript" src="<c:out value="${pageContext.request.contextPath}" />/js/jQuery-Image-Rotation/jQueryRotate.js"></script>         
+<!-- 
+<script type="text/javascript" src="<c:out value="${pageContext.request.contextPath}" />/js/tablesorter2_17_8/js/widgets/widget-scroller.js"></script> 
+ -->

@@ -38,7 +38,7 @@
                         <td nowrap valign="top"  class="tabla_detalle_columna_izquierda">Material Aux.</td>
                         <td><select required  id="cmb_producto" name="cmb_producto" >
                             <option  value="0" >Otros</option>
-                            <c:forEach var="row" items="${producto.getT_maeproTipos('SUM')}">
+                            <c:forEach var="row" items="${producto.getT_maeproTipos('AUX')}">
                                 <option ${pedido.t_peddet.codmat == row.codPro ? "selected" : ""} value='${row.codPro}' data-precio='${row.precio}' data-unidmed='${row.unidmed}' >
                                      <c:out value="${row.codPro}"/>-<c:out value="${row.nomPro}"/>
                                 </option>

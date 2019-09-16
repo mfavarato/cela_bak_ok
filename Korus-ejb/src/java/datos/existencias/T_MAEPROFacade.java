@@ -31,7 +31,7 @@ public class T_MAEPROFacade extends AbstractFacade<T_MAEPRO> implements T_MAEPRO
         super(T_MAEPRO.class);
     }
         public List<T_MAEPRO> findAll() {
-        String query = "select o from T_MAEPRO as o order by o.nomPro   "; 
+        String query = "select o from T_MAEPRO as o where o.estado ='1' order by o.nomPro  "; 
         Query q = em.createQuery(query);
         return (q.getResultList());
     }

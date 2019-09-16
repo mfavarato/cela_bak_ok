@@ -37,7 +37,7 @@ public class ClaseFacade extends AbstractFacade<Clase> implements ClaseFacadeLoc
       return q.getResultList();
     }    
     public List<Clase> findAll() {
-      Query q = em.createQuery("select o from Clase o ");
+      Query q = em.createQuery("select o from Clase o ORDER BY o.descripcion");
       return q.getResultList();
     }    
 }

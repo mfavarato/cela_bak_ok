@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="subInforme" pageWidth="300" pageHeight="842" columnWidth="295" leftMargin="0" rightMargin="5" topMargin="5" bottomMargin="5" isIgnorePagination="true" uuid="2da42a4a-d0aa-42a3-bd38-ce00c31b1800">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="ticketId" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT
+     ticket_actividad.`ticket_actividadId` AS ticket_actividad_ticket_actividadId,
+     ticket_actividad.`ticketid` AS ticket_actividad_ticketid,
+     ticket_actividad.`canped` AS ticket_actividad_canped,
+     ticket_actividad.`estado` AS ticket_actividad_estado,
+     tipserv.`tipServId` AS tipserv_tipServId,
+     tipserv.`descripcion` AS tipserv_descripcion,
+     ticket_actividad.`tipServId` AS ticket_actividad_tipServId,
+     p.nompro
+
+FROM
+     `ticket_actividad` ticket_actividad
+INNER JOIN
+     `tipserv` tipserv ON ticket_actividad.`tipServId`= tipserv.`tipServId`
+INNER JOIN
+      tipserv_material m ON m.tipservId =  tipserv.`tipServId`
+INNER JOIN
+      exi_maepro p ON p.codpro = m.codprod
+WHERE ticket_actividad.`ticketid`= $P{ticketId} AND ticket_actividad.`estado` =1]]>
+	</queryString>
+	<field name="ticket_actividad_ticket_actividadId" class="java.lang.Integer"/>
+	<field name="ticket_actividad_ticketid" class="java.lang.Integer"/>
+	<field name="ticket_actividad_canped" class="java.lang.Float"/>
+	<field name="ticket_actividad_estado" class="java.lang.String"/>
+	<field name="tipserv_tipServId" class="java.lang.Integer"/>
+	<field name="tipserv_descripcion" class="java.lang.String"/>
+	<field name="ticket_actividad_tipServId" class="java.lang.Integer"/>
+	<field name="nompro" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="43" splitType="Stretch">
+			<textField isStretchWithOverflow="true">
+				<reportElement x="3" y="1" width="289" height="20" uuid="ebc9fa3b-335d-41ee-b3d3-d8ac6dc3230c"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipserv_descripcion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="23" y="21" width="269" height="20" uuid="0c0f4752-b198-4cbb-86e7-f41ab04b0006"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nompro}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="3" y="21" width="20" height="20" uuid="69f136fd-e6e6-47dd-80da-e546e5685ab3"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ticket_actividad_canped}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

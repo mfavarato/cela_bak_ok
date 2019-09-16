@@ -46,7 +46,7 @@
                         </select> 
                     
                     <tr>
-                        <td nowrap valign="top"  class="tabla_detalle_columna_derecha" >Clasificacion :</td>
+                        <td nowrap valign="top"  class="tabla_detalle_columna_derecha" >Grupo de Incidencia :</td>
                         <td>
                             <input type="text" id="txt_clase_descripcion" name="txt_clase_descripcion" size="50" maxlength="255"  value="<c:out value="${clase.t_clase.descripcion}"/>" >
                         </td>

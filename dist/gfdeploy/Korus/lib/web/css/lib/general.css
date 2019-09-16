@@ -1,0 +1,230 @@
+/* Tags estándares */ 
+A:link{
+    color:#5D92B1;
+}
+A:visited{
+    color: #5D92B1;
+}
+A:active{
+    color: #5D92B1;
+}
+A:hover{
+    color: red; 
+}
+body{
+    background-color: #EFEFEF;
+    font-family:"Arial";
+    font-size:13px;
+}
+td{
+    vertical-align:top;
+    font-size:13px;
+}
+input {
+    Background-color: #FFFFCC;
+    font-size:13px;
+    font-weight: bold;
+    color: #0000CC;
+    border: 1px black solid;
+}
+select {
+    Background-color: #FFFFCC;
+    font-size:13px;
+    font-weight: bold;
+    color: #0000CC;
+    border: 1px black solid;
+}
+
+/* Comúnes */
+.no_visible {
+    visibility: hidden;
+}
+.deshabilitado{
+    background-color: #CCCCCC;
+}
+
+
+/* Ventana pequeña */
+.cuadro {
+    border: 1px solid rgb(255,255,255);
+    background-color: blue;
+}
+.cuadro_cabecera {
+    padding: 1px;
+    background-color: #CCCCCC;
+    border-bottom: solid 1px black;
+}
+.cuadro_cuerpo {
+    border: 1px solid rgb(255,255,255);
+    background-color: orange;
+}
+
+/* Barras */
+.barra_menu_marco_logico {
+    background-color:gray;
+    border-top:1px solid #07366C;
+    border-bottom:1px solid #07366C;
+    color: orange;
+    font-weight:bold;
+}
+.barra_menu_marco_logico td {
+    vertical-align:middle;
+    text-align:center;
+}
+.barra_menu_marco_logico A:link{
+    color: orange;
+}
+.barra_menu_marco_logico A:visited{
+    color: orange;
+}
+.barra_menu_marco_logico A:active{
+    color: orange;
+}
+.barra_menu_marco_logico A:hover{
+    color: orange;
+}
+
+
+/* Tablas estándares (mantenimieto y reportes) */
+.tabla_simple{
+    background-color: white;
+}
+.tabla_simple_cabecera{
+    background-color: #CCCCCC;
+    font-weight: bold;
+}
+.tabla_simple_fila{
+    
+}
+.tabla_simple_fila td{
+    
+}
+
+
+/* Mantenimiento Detalle */
+.tabla_detalle {
+    background-color: white;
+}
+.tabla_detalle_columna_izquierda {
+    background-color: #CCCCCC;
+}
+
+
+/* Filtros y resultado de filtro */
+.tabla_filtro{
+    background-color: white;
+    font-size:10px;
+}
+.tabla_filtro td{
+    font-size:9px;
+}
+.tabla_filtro input{
+    font-size:9px;
+}
+.tabla_filtro select{
+    font-size:9px;
+}
+
+.tabla_filtro_resultado_columna_izquierda {
+    background-color: #FFF8EB;
+}
+
+
+
+
+/* Formularios */
+.tabla_formulario{
+    background-color: #FFFFFF;
+}
+.td_titulo_formulario {
+    font-size: 16px;
+    color: #FFFFFF;
+    background-color: #003399;
+    font-weight: bold;
+}
+.td_titulo_zona{
+    font-size: 14px;
+    color: #FFFFFF;
+    background-color: #999999;
+}
+.td_subtitulo_zona{
+    font-size: 14px;
+    font-weight: bold;
+}
+.td_titulo_pregunta {
+    vertical-align: top;
+    width:300px;
+}
+.td_titulo_respuesta {
+    
+}
+.tabla_respuesta {
+    border-top-width: thin;
+    border-right-width: thin;
+    border-bottom-width: thin;
+    border-left-width: thin;
+    border-top-style: solid;
+    border-right-style: solid;
+    border-bottom-style: solid;
+    border-left-style: solid;
+}
+.tabla_respuesta td{
+    vertical-align: top;
+    font-size: 11px;
+}
+
+.tr_tabla_respuesta_cabecera {
+    background-color: #CCCCCC;
+}
+.tr_tabla_respuesta_cabecera td{
+    padding-top: 0px;
+    padding-right: 3px;
+    padding-bottom: 0px;
+    padding-left: 3px;
+}
+.tabla_respuesta input{
+    width: 100px;
+    font-size: 11px;
+}
+.tabla_respuesta select{
+    font-size: 11px;
+}
+.tabla_respuesta option{
+    font-size: 11px;
+}
+
+
+/* Marco Lógico */
+.monitoreo_titulo{
+    font-size:12px;
+    background-color: #dcdcdc;
+}
+.monitoreo_cuerpo{
+    font-size:12px;
+    background-color: #fefef0;
+}
+.monitoreo_objetivos{
+    font-size:12px;
+    color: #32329F;
+    
+}
+.monitoreo_indicadores{
+    font-size:12px;
+    color: #B257AE;
+    
+}
+.monitoreo_codigo{
+    font-size:12px;
+    color: black;
+    
+}
+.monitoreo_unidad_medida{
+    font-size:12px;
+    color: black;
+    
+}
+.monitoreo_dato{
+    font-size:10px;
+    width: 40px;
+    
+}

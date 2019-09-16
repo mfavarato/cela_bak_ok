@@ -1,0 +1,33 @@
+
+* { margin: 0px;
+    padding: 0px;
+    outline: 0;}
+html, body {
+    width: 100%;
+    font-family: Arial,Helvetica,sans-serif;
+}
+body { background: #366; font-family: Arial,Helvetica,sans-serif;
+    background-color: gray;
+}
+#menu {  font-size: 1.2em;margin: 0px;
+    font-family: Arial,Helvetica,sans-serif;
+}
+#menu ul { list-style-type: none;}
+#menu ul li.nivel1 { width: 162px;}
+#menu ul li { text-align: center;}
+#menu ul li.primera { border-top: solid 1px #FFF;}
+#menu ul li a {display: block;text-decoration: none;color: #fff;border: solid 1px #fff;border-top: none;padding: 8px 8px 9px;position: relative;
+    background-color: #376791;
+}
+#menu ul li:hover {position: relative;background-color: #5695CD;color: #000;}
+#menu ul li a:hover, #menu ul li:hover a.nivel1 {background-color: #5695CD;color: #000;position: relative;}
+#menu ul li a.nivel1 {display: block!important;display: none;position: relative;}
+#menu ul li ul {display: none;}#menu ul li:hover > ul {display: block;position: absolute;left: 161px;top:-1px;}
+#menu ul li ul li a {width: 144px;background-color: #376791 ; color: #FFF;position: relative;}
+#menu ul li ul li a:hover {position: relative;background-color: #5695CD;color: #000;}
+#menu ul li a.nivel1ie {width: 144px;padding: 8px;}
+#menu ul li a.subnivel {padding-bottom: 8px;}
+#menu ul li a:hover ul.nivel2, #menu ul.nivel2 li a:hover ul.nivel3, #menu ul.nivel3 li a:hover ul.nivel4 {display: block;position: absolute;left: 160px;top:-1px;}
+table.falsa {border-collapse:collapse;border:0px;float: left;}
+
+

@@ -1,0 +1,205 @@
+/////////Domicilio
+var id_departamento='cmb_9_1_2_1_0';
+var id_provincia='cmb_9_1_2_2_0';
+var id_distrito='cmb_9_1_2_3_0';
+var id_centropoblado='cmb_9_1_2_4_0';
+
+var id_responsable='txt_9_1_3_1_0';
+function ficha(elemento, indice){
+    var mensaje="";
+    if(!validacionSubmit){
+        if(elemento.value!='0'){
+            var url = '../utiles/fichaAsistenciaTecnica.jsp';
+            var pars = 'Id='+elemento.value;
+            new Ajax.Request( url, {
+                method: 'get',
+                asynchronous: false,
+                parameters: pars,
+                onComplete: function(originalRequest){
+                    jsonRaw = originalRequest.responseText;
+                    jsonContent = eval('(' + jsonRaw + ')');
+                }
+            });
+
+
+
+            $(id_responsable).value=jsonContent.asistenciasTecnicas[0].ResponsableAsistenciaTecnica;
+        }else{
+            $(id_responsable).value='';
+        }
+
+    }
+    return mensaje;
+}
+
+function departamento(elemento, indice){
+    var mensaje="";
+
+    if(!validacionSubmit){
+        //provincias
+        var url = '../utiles/provincias.jsp';
+        var pars = 'DepartamentoId='+$(elemento.name).value;
+        new Ajax.Request( url, {
+            method: 'get',
+            asynchronous: false,
+            parameters: pars,
+            onComplete: function(originalRequest){
+                jsonRaw = originalRequest.responseText;
+                jsonContent = eval('(' + jsonRaw + ')');
+            }
+        });
+        document.getElementById(id_provincia).options.length=1;
+        for (i = 0; i < jsonContent.provincias.length; i++) {
+            document.getElementById(id_provincia).options[i+1]=new Option(jsonContent.provincias[i].Descripcion, jsonContent.provincias[i].ProvinciaId , false, false);
+        }
+
+
+    }
+    return mensaje;
+}
+function provincia(elemento, indice){
+    var mensaje="";
+    if(!validacionSubmit){
+        var url = '../utiles/distritos.jsp';
+        var pars = 'ProvinciaId='+$(elemento.name).value+'&DepartamentoId='+$(id_departamento).value;
+        new Ajax.Request( url, {
+            method: 'get',
+            asynchronous: false,
+            parameters: pars,
+            onComplete: function(originalRequest){
+                jsonRaw = originalRequest.responseText;
+                jsonContent = eval('(' + jsonRaw + ')');
+            }
+        });
+
+        document.getElementById(id_distrito).options.length=1;
+        for (i = 0; i < jsonContent.distritos.length; i++) {
+            document.getElementById(id_distrito).options[i+1]=new Option(jsonContent.distritos[i].Descripcion, jsonContent.distritos[i].DistritoId , false, false);
+        }
+
+    }
+    return mensaje;
+}
+function distrito(elemento, indice){
+    var mensaje="";
+    if(!validacionSubmit){
+        var url = '../utiles/centropoblado.jsp';
+        var pars = 'UbigeoId='+$(id_departamento).value+$(id_provincia).value+$(elemento.name).value;
+        new Ajax.Request( url, {
+            method: 'get',
+            asynchronous: false,
+            parameters: pars,
+            onComplete: function(originalRequest){
+                jsonRaw = originalRequest.responseText;
+                jsonContent = eval('(' + jsonRaw + ')');
+            }
+        });
+
+        document.getElementById(id_centropoblado).options.length=1;
+        for (i = 0; i < jsonContent.centrospoblados.length; i++) {
+            document.getElementById(id_centropoblado).options[i+1]=new Option(jsonContent.centrospoblados[i].Descripcion, jsonContent.centrospoblados[i].CentroPobladoId , false, false);
+        }
+
+    }
+    return mensaje;
+}
+
+
+
+var idAnno='txt_9_2_12_1_0';
+var idMes='txt_9_2_12_2_0';
+
+var idApellidoPaterno='txt_9_2_3_1_0';
+var idApellidoMaterno='txt_9_2_4_1_0';
+var idNombres='txt_9_2_2_1_0';
+var idSexo='cmb_9_2_5_1_0';
+var idFechaNacimiento='txt_9_2_6_1_0';
+function dni(elemento, indice){
+    var mensaje="";
+    //alert('1');
+    if(!validacionSubmit){
+
+        var url = '../utiles/reniec.jsp';
+        var pars = 'Dni='+elemento.value;
+        new Ajax.Request( url, {
+            method: 'get',
+            asynchronous: false,
+            parameters: pars,
+            onComplete: function(originalRequest){
+                jsonRaw = originalRequest.responseText;
+                jsonContent = eval('(' + jsonRaw + ')');
+            }
+        });
+
+        if(jsonContent.reniecs[0].ApellidoPaterno!=''){
+            document.getElementById(idApellidoPaterno).value=jsonContent.reniecs[0].ApellidoPaterno;
+            document.getElementById(idApellidoMaterno).value=jsonContent.reniecs[0].ApellidoMaterno;
+            document.getElementById(idNombres).value=jsonContent.reniecs[0].Nombre;
+            ponerValorSeleccionado(idSexo,jsonContent.reniecs[0].Sexo);
+            document.getElementById(idFechaNacimiento).value=jsonContent.reniecs[0].FechaNacimiento;
+
+            habilita(idApellidoPaterno,false,false);
+            habilita(idApellidoMaterno,false,false);
+            habilita(idNombres,false,false);
+            habilita(idSexo,false,false);
+            habilita(idFechaNacimiento,false,false);
+
+
+            //validación fecha nacimiento
+            mensaje+=validacion9_2_6_1_(document.getElementById(idFechaNacimiento),indice);
+
+        }else{
+             habilita(idApellidoPaterno,true,false);
+            habilita(idApellidoMaterno,true,false);
+            habilita(idNombres,true,false);
+            habilita(idSexo,true,false);
+            habilita(idFechaNacimiento,true,false);
+
+            mensaje+='El número de DNI no existe.\n';
+            mensaje+='['+idNombres+']';//devuelve el control al apellido paterno
+        }
+
+
+    }
+
+    return mensaje;
+}
+
+function fechaNacimiento(elemento,indice){
+    var mensaje='';
+
+    if(trim(elemento.value)!=''){
+        var ahora=new Date();
+        var fecha=new Date();
+        fecha.setUTCFullYear(elemento.value.substr(6,4));
+        fecha.setUTCMonth(elemento.value.substr(3,2)-1);
+        fecha.setUTCDate(elemento.value.substr(0,2));
+        var annos=qryHowOldYears(ahora,fecha);
+        var meses=qryHowOldMonths(ahora,fecha);
+
+        document.getElementById(idAnno).value=annos;
+        document.getElementById(idMes).value=meses;
+
+
+    }else{
+        document.getElementById(idAnno).value='0';
+        document.getElementById(idMes).value='0';
+    }
+
+
+    return mensaje;
+}
+
+
+function centroPoblado(elemento, indice){
+    var mensaje="";
+
+    return mensaje;
+}
+function postCarga(){
+    
+
+}
+function postSubmit(){
+
+}

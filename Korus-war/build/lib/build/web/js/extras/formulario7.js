@@ -1,0 +1,8 @@
+
+function postCarga(){
+    
+
+}
+function postSubmit(){
+
+}

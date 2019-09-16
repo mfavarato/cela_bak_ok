@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="informe" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="840" leftMargin="1" rightMargin="1" topMargin="10" bottomMargin="17" uuid="03cb50d8-2003-4727-8f86-2bba110faaf3">
+	<property name="ireport.zoom" value="0.9090909090909091"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="21"/>
+	<style name="table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[new Boolean($V{REPORT_COUNT}.intValue()%2==0)]]></conditionExpression>
+			<style backcolor="#EFF7FF"/>
+		</conditionalStyle>
+	</style>
+	<parameter name="desde" class="java.util.Date">
+		<parameterDescription><![CDATA[]]></parameterDescription>
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="hasta" class="java.util.Date">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="place" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="brand" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="room" class="java.lang.String"/>
+	<parameter name="empresa" class="java.lang.String"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["D:\\Cela_bak\\Korus-war\\web\\WEB-INF\\"]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT
+     incidencia.descripcion AS incidencia_descripcion,
+     floor.`floorId` AS floor_floorId,
+     floor.`codigo` AS floor_codigo,
+     floor.`descripcion` AS floor_descripcion,
+     room.`roomId` AS room_roomId,
+     room.`codigo` AS room_codigo,
+     room.`descripcion` AS room_descripcion,
+     antes.`imagen` AS ticket_imgAntes,
+     ticket.`descripcion` AS ticket_descripcion,
+     ticket.`fecreg` AS ticket_fecreg,
+     ptovta.`descripcion` AS ptovta_descripcion,
+     centro.`descripcion` AS centro_descripcion,
+     despues.`imagen` AS ticket_imgDespues,
+     ticket.`fecprog` AS ticket_fecprog,
+     ticket.`fecIni` AS ticket_fecIni,
+     ticket.`fecFin` AS ticket_fecFin,
+     ticket.`solicitado` AS ticket_solicitado,
+     ticket.`responsable` AS ticket_responsable,
+     ticket.`trabajo` AS ticket_trabajo,
+     ticket.`ticketId` AS ticket_ticketId,
+     ticket.`estado_estadoId` AS ticket_estado,
+     centro.`centroId` AS centro_centroId,
+     centro.`codigo` AS centro_codigo,
+     ticket.`observaciones` AS observaciones,
+     ticket.`realizado` AS realizado,
+     ticket.`prioridad_prioridadId` AS prioridad
+
+FROM `ptovta` ptovta
+     INNER JOIN `ticket` ticket ON ptovta.`ptoVtaId` = ticket.`ptoVta_ptoVtaId`
+     INNER JOIN `centro` centro ON ptovta.`centro_centroId` = centro.`centroId`
+     INNER JOIN `floor` floor ON ptovta.`floor_floorId` = floor.`floorId`
+     INNER JOIN `room` room ON ptovta.`room_roomId` = room.`roomId`
+     LEFT OUTER JOIN `imagenes` antes   ON ticket.`ticketId` = antes.`ticketid` and antes.`tipo`=1 and antes.`defa`= 1
+     LEFT OUTER JOIN `imagenes` despues ON ticket.`ticketId` = despues.`ticketid` and despues.`tipo`=2 and despues.`defa`= 1
+     LEFT OUTER JOIN `incidencia` incidencia ON ticket.`incidenteId` = incidencia.`incidenciaId`
+
+
+WHERE ticket.`fecFin` >= $P{desde}
+  AND ticket.`fecFin` <= $P{hasta}
+  AND (centro.`centroId` = $P{place} OR $P{place} = 0)
+  AND (floor.`floorId`   = $P{brand} OR $P{brand} = 0)
+  AND (room.`roomId`     = $P{room}  OR $P{room} = 0)
+  AND ticket.`estado_estadoId` = 900]]>
+	</queryString>
+	<field name="incidencia_descripcion" class="java.lang.String"/>
+	<field name="floor_floorId" class="java.lang.Integer"/>
+	<field name="floor_codigo" class="java.lang.String"/>
+	<field name="floor_descripcion" class="java.lang.String"/>
+	<field name="room_roomId" class="java.lang.Integer"/>
+	<field name="room_codigo" class="java.lang.String"/>
+	<field name="room_descripcion" class="java.lang.String"/>
+	<field name="ticket_imgAntes" class="java.io.InputStream"/>
+	<field name="ticket_descripcion" class="java.lang.String"/>
+	<field name="ticket_fecreg" class="java.sql.Date"/>
+	<field name="ptovta_descripcion" class="java.lang.String"/>
+	<field name="centro_descripcion" class="java.lang.String"/>
+	<field name="ticket_imgDespues" class="java.io.InputStream"/>
+	<field name="ticket_fecprog" class="java.sql.Date"/>
+	<field name="ticket_fecIni" class="java.sql.Date"/>
+	<field name="ticket_fecFin" class="java.sql.Date"/>
+	<field name="ticket_solicitado" class="java.lang.String"/>
+	<field name="ticket_responsable" class="java.lang.Integer"/>
+	<field name="ticket_trabajo" class="java.lang.String"/>
+	<field name="ticket_ticketId" class="java.lang.Integer"/>
+	<field name="ticket_estado" class="java.lang.Integer"/>
+	<field name="centro_centroId" class="java.lang.Integer"/>
+	<field name="centro_codigo" class="java.lang.String"/>
+	<field name="observaciones" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="realizado" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="prioridad" class="java.lang.Integer"/>
+	<sortField name="ticket_fecFin"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="3" splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="98" splitType="Stretch">
+			<staticText>
+				<reportElement x="292" y="23" width="240" height="41" uuid="9bd77e31-00c7-4c08-babf-6b97b4be3b8b"/>
+				<textElement>
+					<font size="24" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Informe de Gestión]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="265" y="64" width="33" height="26" uuid="93c47bba-ae94-4b9f-ae69-2254f5d0526d"/>
+				<textElement>
+					<font size="18" isBold="true"/>
+				</textElement>
+				<text><![CDATA[del]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="409" y="64" width="27" height="26" uuid="7520fb68-838a-4208-98a8-657d24ee2cdc"/>
+				<textElement>
+					<font size="18" isBold="true"/>
+				</textElement>
+				<text><![CDATA[al]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="false">
+				<reportElement mode="Transparent" x="298" y="64" width="100" height="25" forecolor="#000000" backcolor="#FFFFFF" uuid="1b956604-f902-4e58-97d6-2d974761745e"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle" rotation="None" markup="none">
+					<font fontName="SansSerif" size="13" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{desde}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="false">
+				<reportElement mode="Transparent" x="436" y="65" width="96" height="24" forecolor="#000000" backcolor="#FFFFFF" uuid="3fcaad45-eb60-468f-b8a7-3ea36b9fa45a"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle" rotation="None" markup="none">
+					<font fontName="SansSerif" size="13" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{hasta}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="14" y="-1" width="100" height="99" uuid="8cc1d465-2b01-4873-a5cf-3aa399a46637"/>
+				<imageExpression><![CDATA["../images/korus3.png"]]></imageExpression>
+			</image>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="16" splitType="Stretch">
+			<staticText>
+				<reportElement style="table" mode="Opaque" x="532" y="-2" width="55" height="17" uuid="06641bf6-3cea-481e-a900-51da7d175905"/>
+				<box>
+					<pen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<topPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<leftPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<bottomPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<rightPen lineStyle="Solid" lineColor="#FFFFFF"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="13" isBold="true" isUnderline="false" pdfFontName="Courier-Bold" pdfEncoding="Cp1250" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[Antes]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="table" mode="Opaque" x="706" y="-2" width="61" height="17" uuid="4f28fb5d-bf5a-4535-a234-71a29de93095"/>
+				<box>
+					<pen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<topPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<leftPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<bottomPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<rightPen lineStyle="Solid" lineColor="#FFFFFF"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="13" isBold="true" isUnderline="false" pdfFontName="Courier-Bold" pdfEncoding="Cp1250" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[Después]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="186">
+			<rectangle>
+				<reportElement x="101" y="81" width="366" height="103" uuid="61f2b737-0ec0-40b3-b16c-1891fa6dccc7"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="101" y="5" width="366" height="76" uuid="aeb74169-d7f5-4c76-9739-1e06b5fdf75b"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="4" y="5" width="97" height="179" uuid="8872122d-b1bf-40a5-a90a-90081fa508fd"/>
+			</rectangle>
+			<textField pattern="" isBlankWhenNull="false">
+				<reportElement style="table" mode="Transparent" x="32" y="134" width="41" height="16" forecolor="#000000" backcolor="#FFFFFF" uuid="262f93c3-e475-4662-ad10-5c52d19afe4e"/>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Top" rotation="None" markup="none">
+					<font fontName="SansSerif" size="10" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ticket_fecFin}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="table" mode="Opaque" x="23" y="12" width="55" height="17" uuid="f626ac56-ede7-4b5d-856f-71a3bb7fe2ed"/>
+				<box>
+					<pen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<topPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<leftPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<bottomPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<rightPen lineStyle="Solid" lineColor="#FFFFFF"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="13" isBold="true" isUnderline="false" pdfFontName="Courier-Bold" pdfEncoding="Cp1250" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[Place]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="table" mode="Opaque" x="22" y="48" width="55" height="17" uuid="f92f4697-2ed6-41ed-82a6-e1d22a5032a3"/>
+				<box>
+					<pen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<topPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<leftPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<bottomPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<rightPen lineStyle="Solid" lineColor="#FFFFFF"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="13" isBold="true" isUnderline="false" pdfFontName="Courier-Bold" pdfEncoding="Cp1250" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[Room]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="table" mode="Opaque" x="22" y="80" width="56" height="17" uuid="4865fca1-8b53-4b99-91ce-1926b62b798a"/>
+				<box>
+					<pen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<topPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<leftPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<bottomPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<rightPen lineStyle="Solid" lineColor="#FFFFFF"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="13" isBold="true" isUnderline="false" pdfFontName="Courier-Bold" pdfEncoding="Cp1250" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[Brand ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="table" mode="Opaque" x="6" y="116" width="85" height="17" uuid="da9d5d5c-cfb0-47e5-82c3-fa5bf6a4d38c"/>
+				<box>
+					<pen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<topPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<leftPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<bottomPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<rightPen lineStyle="Solid" lineColor="#FFFFFF"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="13" isBold="true" isUnderline="false" pdfFontName="Courier-Bold" pdfEncoding="Cp1250" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[Finalizado]]></text>
+			</staticText>
+			<line>
+				<reportElement x="4" y="2" width="823" height="1" uuid="4cfc8eca-08b5-4d7d-8aa2-6f5ece5e5c85"/>
+			</line>
+			<staticText>
+				<reportElement style="table" mode="Opaque" x="22" y="148" width="56" height="17" uuid="6272e954-2f08-4df8-80d1-a39d72aa8745"/>
+				<box>
+					<pen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<topPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<leftPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<bottomPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<rightPen lineStyle="Solid" lineColor="#FFFFFF"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="13" isBold="true" isUnderline="false" pdfFontName="Courier-Bold" pdfEncoding="Cp1250" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[Ticket]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="false">
+				<reportElement mode="Transparent" x="48" y="169" width="25" height="15" forecolor="#000000" backcolor="#FFFFFF" uuid="6523d0dd-faf8-483a-a8d6-52b856833a4a"/>
+				<textElement verticalAlignment="Top" rotation="None" markup="none">
+					<font fontName="SansSerif" size="10" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ticket_ticketId}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="table" mode="Opaque" x="106" y="9" width="198" height="21" forecolor="#000000" backcolor="#FFFFFF" uuid="d981c805-889c-40b3-b73d-25966b119460"/>
+				<box>
+					<pen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<topPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<leftPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<bottomPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<rightPen lineStyle="Solid" lineColor="#FFFFFF"/>
+				</box>
+				<textElement verticalAlignment="Top" rotation="None" markup="none">
+					<font fontName="SansSerif" size="15" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Courier-Bold" pdfEncoding="Cp1250" isPdfEmbedded="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Incidencia]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" pattern="" isBlankWhenNull="false">
+				<reportElement style="table" mode="Transparent" x="104" y="30" width="350" height="50" forecolor="#000000" backcolor="#FFFFFF" uuid="ba0c78f0-69ce-4f06-9ea8-13808ff2d92e"/>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None" markup="none">
+					<font fontName="SansSerif" size="13" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{incidencia_descripcion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="table" mode="Opaque" x="105" y="82" width="187" height="31" forecolor="#000000" backcolor="#FFFFFF" uuid="cc7a2c26-f507-481a-a601-08ede1a1ef5a"/>
+				<box>
+					<pen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<topPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<leftPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<bottomPen lineStyle="Solid" lineColor="#FFFFFF"/>
+					<rightPen lineStyle="Solid" lineColor="#FFFFFF"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None" markup="none">
+					<font fontName="SansSerif" size="15" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Courier-Bold" pdfEncoding="Cp1250" isPdfEmbedded="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Trabajo Realizado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="30" y="169" width="18" height="15" forecolor="#000000" backcolor="#FFFFFF" uuid="0e0ff70d-c448-48bd-8831-e93c670b9af3"/>
+				<textElement textAlignment="Center" verticalAlignment="Top" rotation="None" markup="none">
+					<font fontName="SansSerif" size="10" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[TK-]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="false">
+				<reportElement mode="Transparent" x="22" y="30" width="55" height="17" forecolor="#000000" backcolor="#FFFFFF" uuid="d526493b-9e4e-4a52-a4df-be052d328493"/>
+				<textElement textAlignment="Center" verticalAlignment="Top" rotation="None" markup="none">
+					<font fontName="SansSerif" size="10" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{centro_codigo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="23" y="65" width="55" height="16" uuid="9715824d-d82c-429b-afed-8958bffa2b1e"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{room_codigo}]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="false">
+				<reportElement mode="Transparent" x="23" y="97" width="55" height="19" forecolor="#000000" backcolor="#FFFFFF" uuid="20e8a113-fcc7-47ae-9a77-6b7b9f29e9ab"/>
+				<textElement textAlignment="Center" verticalAlignment="Top" rotation="None" markup="none">
+					<font fontName="SansSerif" size="10" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{floor_codigo}]]></textFieldExpression>
+			</textField>
+			<frame>
+				<reportElement x="474" y="7" width="169" height="177" uuid="b5dcde61-74b1-4626-aa1a-9a2ee73e02cd"/>
+			</frame>
+			<frame>
+				<reportElement x="651" y="7" width="170" height="177" uuid="75407628-afcf-4e69-bbbb-e60bfe5150da"/>
+			</frame>
+			<image scaleImage="FillFrame" hAlign="Left" vAlign="Top">
+				<reportElement stretchType="RelativeToTallestObject" isPrintRepeatedValues="false" mode="Transparent" x="476" y="8" width="167" height="173" forecolor="#000000" backcolor="#FFFFFF" uuid="e9e33c3a-c0f5-4e14-807c-e7f582b3f149"/>
+				<graphicElement fill="Solid"/>
+				<imageExpression><![CDATA[$F{ticket_imgAntes}]]></imageExpression>
+			</image>
+			<image scaleImage="FillFrame">
+				<reportElement stretchType="RelativeToTallestObject" isPrintRepeatedValues="false" x="652" y="7" width="169" height="174" uuid="c6764c64-4d45-4fa0-af6c-d2d06b6aa5b5"/>
+				<imageExpression><![CDATA[$F{ticket_imgDespues}]]></imageExpression>
+			</image>
+			<subreport>
+				<reportElement x="105" y="99" width="349" height="73" uuid="76c545d5-9f14-4c32-bc64-42608547ec9e"/>
+				<subreportParameter name="ticketId">
+					<subreportParameterExpression><![CDATA[$F{ticket_ticketId}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["subInforme.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="61" splitType="Stretch">
+			<textField>
+				<reportElement x="398" y="13" width="25" height="20" uuid="da8e49a4-053d-423a-82bf-72829e6aa12e"/>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="362" y="13" width="36" height="20" uuid="0459e469-1646-473a-a2f0-28024f51a00e"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Página]]></text>
+			</staticText>
+		</band>
+	</pageFooter>
+</jasperReport>

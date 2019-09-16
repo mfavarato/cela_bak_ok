@@ -37,9 +37,9 @@
         <form action=""  id="form_tipserv" name="form_tipserv" method="post" onsubmit="return enviarFormulario();" >
             <c:set var="items"  value = "${fn:join(tipserv.items, '-')}"/>
                 <center>
-                <table border="1" width="80%" class="tabla_detalle">
+                <table class="tabla_detalle_columna_derecha" width="100%">
                     <tr>                        
-                        <td  class='tabla_detalle_columna_derecha' >Clasificacion
+                        <td  class='tabla_detalle_columna_derecha' >Grupo de Incidencia
                         <td>
                         <select  id="cmb_clase" name="cmb_clase" >
                             <c:forEach var="row" items="${clase.clases}">
@@ -72,9 +72,9 @@
                             <input  required type="text" id="txt_precio_diagnostico" name="txt_precio_diagnostico" size="50" maxlength="255"  value="<c:out value="${tipserv.t_tipserv.prioridadId}"/>" >
                         </td>
                     </tr>
+                </table>                    
+                <table class="tabla_detalle_columna_derecha" width="100%">
                     <tr>
-                        <td nowrap valign="top"  class="tabla_detalle_columna_derecha" >Materiales :</td>
-                        <td>
                             <select id='cmb_material' name="cmb_material"  size="4" multiple="multiple">
                                 <c:forEach var="row" items="${producto.getT_maeproTipos('MAT')}">
                                     <option value="<c:out value="${row.codPro}"/>" ${fn:contains(items,row.codPro) ? 'selected':''}  >
@@ -90,10 +90,7 @@
                                 selectionHeader:  "<div class='custom-header'><center><font color=red>SELECCIONADOS</div>"
                             });
                             </script>
-                        </td>
-                    </tr>
-                </table>                    
-                        
+                </table>                                            
                 <div>
                             <input type="submit" id="btn_aceptar"  name="btn_aceptar" value="ACEPTAR" style="color: blue;" >
                             &nbsp;&nbsp;<input type="button" id="btn_cancelar"  name="btn_cancelar" value="SALIR" onclick='cancelar()' style="color: red;">

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="requerimiento" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ee97fae4-6ed6-4199-975e-4a5e20cb8e23">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[SELECT
+ @rownum := @rownum + 1 AS seq,
+     sum(ticket_material.`canped` ) AS cantidad,
+     ticket_material.`codpro` AS ticket_material_codpro,
+     MAX(ticket_material.`estado`) AS ticket_material_estado,
+     MAX(exi_maepro.`nomPro`) AS exi_maepro_nomPro,
+     MAX(exi_maepro.`unidmed`) AS exi_maepro_unidmed,
+     MAX(exi_maepro.`estado`) AS exi_maepro_estado,
+     MAX(exi_maepro.`cosuni`) AS exi_maepro_cosuni
+FROM
+(SELECT @rownum := 0) s,
+     `exi_maepro` exi_maepro INNER JOIN `ticket_material` ticket_material ON exi_maepro.`codPro` = ticket_material.`codpro`
+WHERE ticket_material.`estado`='0'
+ GROUP BY  ticket_material.`codpro`
+ ORDER BY seq]]>
+	</queryString>
+	<field name="seq" class="java.lang.Double"/>
+	<field name="cantidad" class="java.lang.Double">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="ticket_material_codpro" class="java.lang.String"/>
+	<field name="ticket_material_estado" class="java.lang.String"/>
+	<field name="exi_maepro_nomPro" class="java.lang.String"/>
+	<field name="exi_maepro_unidmed" class="java.lang.String"/>
+	<field name="exi_maepro_estado" class="java.lang.String"/>
+	<field name="exi_maepro_cosuni" class="java.lang.Float"/>
+	<variable name="subtotal" class="java.lang.Double">
+		<variableExpression><![CDATA[$F{exi_maepro_cosuni}*$F{cantidad}]]></variableExpression>
+	</variable>
+	<variable name="total" class="java.lang.Float" calculation="Sum">
+		<variableExpression><![CDATA[$V{subtotal}]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="50" splitType="Stretch">
+			<staticText>
+				<reportElement x="196" y="12" width="191" height="20" uuid="7038bdbd-45df-4f54-8e7d-d439da318e5e"/>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[REQUERIMIENTO DE MATERIALES]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="229" y="30" width="100" height="20" uuid="783f257f-4d01-4d8c-ac68-a19965aca3f6"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="15" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="31" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="24" y="0" width="239" height="20" backcolor="#CCCCCC" uuid="a6ce12d3-2efc-4662-a6ac-7b9ac5da450d"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Material]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="263" y="0" width="80" height="20" backcolor="#CCCCCC" uuid="7966c13b-9a04-4d44-af64-7bdbbd4470b0"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cantidad]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="343" y="0" width="77" height="20" backcolor="#CCCCCC" uuid="025d9011-596a-4d82-a871-051e588cc463"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Precio]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="420" y="0" width="100" height="20" backcolor="#CCCCCC" uuid="89992347-33cf-4d8c-a24f-a07e95bcedf0"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Sub Total]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="3" y="0" width="21" height="20" backcolor="#CCCCCC" uuid="0a12e52e-2380-4c22-998f-296590896cfb"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Item	]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement x="39" y="0" width="180" height="20" uuid="9d0aa26b-b5de-4e7b-97d9-911eb16b0a82"/>
+				<textFieldExpression><![CDATA[$F{exi_maepro_nomPro}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0">
+				<reportElement x="262" y="0" width="80" height="20" uuid="7cfd180d-19de-487b-a36a-3c64fff87be4"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{cantidad}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00">
+				<reportElement x="352" y="0" width="57" height="20" uuid="8ed5d493-a39f-4d8c-aa70-855d797b346f"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{exi_maepro_cosuni}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00">
+				<reportElement x="419" y="0" width="100" height="20" uuid="93085c2e-04af-4eeb-a915-829ffb584176"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$V{subtotal}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0">
+				<reportElement x="3" y="0" width="21" height="20" uuid="ff8286db-47a0-4404-8735-c697c91d5e45"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{seq}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="42" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="352" y="0" width="67" height="20" backcolor="#CCCCCC" uuid="cef59efd-8d1a-491f-988f-63e6af04165e"/>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Total]]></text>
+			</staticText>
+			<textField pattern="¤ #,##0.00">
+				<reportElement mode="Opaque" x="419" y="0" width="100" height="20" backcolor="#CCCCCC" uuid="523e3d9e-b4b0-446c-b6be-6264b6edb342"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$V{total}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

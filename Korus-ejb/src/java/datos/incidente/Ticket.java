@@ -36,31 +36,6 @@ import org.json.JSONObject;
 @NamedQueries({
     @NamedQuery(name = "Ticket.findAll", query = "SELECT t FROM Ticket t")})
     public class Ticket implements Serializable {
-
-    @Lob
-    @Column(name = "imgAntes")
-    private byte[] imgAntes;
-    @Lob
-    @Column(name = "imgAntes1")
-    private byte[] imgAntes1;
-    @Lob
-    @Column(name = "imgAntes2")
-    private byte[] imgAntes2;
-    @Lob
-    @Column(name = "imgAntes3")
-    private byte[] imgAntes3;
-    @Lob
-    @Column(name = "imgDespues")
-    private byte[] imgDespues;
-    @Lob
-    @Column(name = "imgDespues1")
-    private byte[] imgDespues1;
-    @Lob
-    @Column(name = "imgDespues2")
-    private byte[] imgDespues2;
-    @Lob
-    @Column(name = "imgDespues3")
-    private byte[] imgDespues3;
     @Column(name = "fecaut")
     @Temporal(TemporalType.DATE)
     private Date fecaut;
@@ -195,22 +170,6 @@ import org.json.JSONObject;
 
     public void setUserId(String userId) {
         this.userId = userId;
-    }
-
-    public byte[] getImgAntes() {
-        return imgAntes;
-    }
-
-    public void setImgAntes(byte[] imgAntes) {
-        this.imgAntes = imgAntes;
-    }
-
-    public byte[] getImgDespues() {
-        return imgDespues;
-    }
-
-    public void setImgDespues(byte[] imgDespues) {
-        this.imgDespues = imgDespues;
     }
 
     public Date getFecreg() {
@@ -418,54 +377,6 @@ import org.json.JSONObject;
 
     public void setRealizado(String realizado) {
         this.realizado = realizado;
-    }
-
-    public byte[] getImgAntes1() {
-        return imgAntes1;
-    }
-
-    public void setImgAntes1(byte[] imgAntes1) {
-        this.imgAntes1 = imgAntes1;
-    }
-
-    public byte[] getImgAntes2() {
-        return imgAntes2;
-    }
-
-    public void setImgAntes2(byte[] imgAntes2) {
-        this.imgAntes2 = imgAntes2;
-    }
-
-    public byte[] getImgAntes3() {
-        return imgAntes3;
-    }
-
-    public void setImgAntes3(byte[] imgAntes3) {
-        this.imgAntes3 = imgAntes3;
-    }
-
-    public byte[] getImgDespues1() {
-        return imgDespues1;
-    }
-
-    public void setImgDespues1(byte[] imgDespues1) {
-        this.imgDespues1 = imgDespues1;
-    }
-
-    public byte[] getImgDespues2() {
-        return imgDespues2;
-    }
-
-    public void setImgDespues2(byte[] imgDespues2) {
-        this.imgDespues2 = imgDespues2;
-    }
-
-    public byte[] getImgDespues3() {
-        return imgDespues3;
-    }
-
-    public void setImgDespues3(byte[] imgDespues3) {
-        this.imgDespues3 = imgDespues3;
     }
 
     public Integer getFlagMateriales() {

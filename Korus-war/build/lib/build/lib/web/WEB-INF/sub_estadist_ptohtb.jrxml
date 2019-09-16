@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="sub_estadist_ptohtb" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="0" bottomMargin="0" uuid="8f2899bb-a824-464e-9f11-96d995f14377">
+	<property name="ireport.zoom" value="1.5"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="dia" class="java.util.Date"/>
+	<parameter name="parameter2" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT p.nomage,
+m.f_actual,
+m.operador,
+m.cod_caja,
+m.id_terminal,
+count(*) AS numop
+FROM movcaja m
+INNER JOIN ptohtb p ON m.cod_agencia=p.codage
+GROUP BY m.f_actual, m.operador;
+
+
+]]>
+	</queryString>
+	<field name="nomage" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="f_actual" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="operador" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="cod_caja" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="id_terminal" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="numop" class="java.lang.Long"/>
+	<variable name="tot_dia" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{numop}]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="100" height="20" uuid="cb2d0ff3-2f00-4f6e-9400-66d195406f3d"/>
+				<textFieldExpression><![CDATA[$F{operador}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="100" y="0" width="100" height="20" uuid="0a5d9b98-6b75-400e-8183-11cad166e4ed"/>
+				<textFieldExpression><![CDATA[$F{cod_caja}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="200" y="0" width="100" height="20" uuid="199439c0-b35a-436f-855c-4550a0665752"/>
+				<textFieldExpression><![CDATA[$F{id_terminal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="300" y="0" width="100" height="20" uuid="9b2bf22d-3d3f-4f6e-93f0-3ec306486d22"/>
+				<textFieldExpression><![CDATA[$F{numop}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="25" splitType="Stretch">
+			<staticText>
+				<reportElement x="200" y="0" width="100" height="20" uuid="688fca48-da25-41d4-a40d-b0abdd9580f3"/>
+				<text><![CDATA[Total del día]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="300" y="0" width="100" height="20" uuid="79f20bd1-430b-4be2-8e1d-bcdc0ceb3b94"/>
+				<textFieldExpression><![CDATA[$V{tot_dia}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

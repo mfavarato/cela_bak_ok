@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="sub_reembolsable" pageWidth="595" pageHeight="842" columnWidth="585" leftMargin="5" rightMargin="5" topMargin="5" bottomMargin="5" uuid="b49f2e19-fce4-4a02-80e4-19a5f524a53c">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="del" class="java.util.Date"/>
+	<parameter name="al" class="java.util.Date">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT
+ f.descripcion AS floor, SUM( a.canped*e.cosuni ) AS importe
+FROM ticket_actividad a
+INNER JOIN  ticket t ON t.ticketId = a.ticketId
+INNER JOIN  ptovta p ON t.ptoVta_ptoVtaId = p.ptoVtaId
+INNER JOIN  centro c ON c.centroId = p.centro_centroId
+INNER JOIN  room   r ON r.roomId = p.room_roomId
+INNER JOIN  floor  f on f.floorId = p.floor_floorId
+INNER JOIN  tipserv_material m ON m.tipservId = a.tipServId
+INNER JOIN  exi_maepro e ON  e.codpro = m.codprod
+WHERE t.fecFin >= $P{del} AND t.fecFin <= $P{al}
+GROUP BY f.descripcion
+ORDER BY importe DESC
+
+]]>
+	</queryString>
+	<field name="floor" class="java.lang.String"/>
+	<field name="importe" class="java.lang.Double"/>
+	<sortField name="floor"/>
+	<variable name="total_floor" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{importe}]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="21" splitType="Stretch"/>
+	</title>
+	<detail>
+		<band height="21" splitType="Stretch">
+			<textField>
+				<reportElement x="4" y="1" width="100" height="20" uuid="40111f38-c64e-4074-b650-8646cca1d02c"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textFieldExpression><![CDATA[$F{floor}]]></textFieldExpression>
+			</textField>
+			<textField pattern=" #,##0.00">
+				<reportElement x="104" y="1" width="100" height="20" uuid="16629e45-c6aa-4ed9-8310-51d1b513a91d"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{importe}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="32" splitType="Stretch">
+			<textField pattern=" #,##0.00">
+				<reportElement x="104" y="4" width="100" height="20" uuid="8be2719b-a437-4688-837d-c89447257212"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$V{total_floor}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="59" y="4" width="45" height="20" uuid="9087f8c1-f13e-470a-a5f2-2ce4a1d79a68"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOTAL]]></text>
+			</staticText>
+		</band>
+	</summary>
+</jasperReport>
