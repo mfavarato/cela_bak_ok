@@ -5,9 +5,11 @@
  */
 package datos.existencias;
 
+import java.util.List;
 import javax.ejb.Stateless;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
+import javax.persistence.Query;
 
 /**
  *
@@ -26,6 +28,12 @@ public class T_PEDCABFacade extends AbstractFacade<T_PEDCAB> implements T_PEDCAB
 
     public T_PEDCABFacade() {
         super(T_PEDCAB.class);
+    }
+    public List<T_PEDCAB> findAll(){
+        String query = "select o from T_PEDCAB as o WHERE o.estado != '999' "
+                + " ORDER BY o.numped DESC ";
+        Query q = em.createQuery(query);
+        return  q.getResultList();
     }
     
 }

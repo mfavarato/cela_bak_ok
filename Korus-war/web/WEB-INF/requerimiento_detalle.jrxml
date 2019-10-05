@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="requerimiento_detalle" pageWidth="595" pageHeight="842" columnWidth="502" leftMargin="73" rightMargin="20" topMargin="20" bottomMargin="20" uuid="55ec5864-6fac-442f-8bb8-4e45b2932dd3">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="requerimiento_detalle" pageWidth="595" pageHeight="842" columnWidth="550" leftMargin="25" rightMargin="20" topMargin="20" bottomMargin="20" uuid="55ec5864-6fac-442f-8bb8-4e45b2932dd3">
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
 	<parameter name="numped" class="java.lang.Integer"/>
 	<parameter name="fecha" class="java.util.Date" isForPrompting="false"/>
 	<queryString>
-		<![CDATA[SELECT m.nomPro,a.canped,t.ticketId, p.corta FROM ticket_actividad a
+		<![CDATA[SELECT m.nomPro,a.canped,t.ticketId,p.corta,
+case a.estado  when '0' then 'Pendiente'  when '1' then 'Atendidio'  when '2' then 'Eliminado'  end as estado
+FROM ticket_actividad a
 INNER JOIN ticket t ON t. ticketId=a.ticketid
 INNER JOIN ptovta p on p.ptoVtaId = t.ptoVta_ptoVtaId
 INNER JOIN tipserv_material s ON s. tipservId = a.tipServId
 LEFT OUTER JOIN exi_maepro m on m.codPro = s.codprod
-WHERE a.pedido = $P{numped}
+WHERE a.pedido = $P{numped} AND p.contrato='si'
 ORDER BY p.corta,m.nomPro]]>
 	</queryString>
 	<field name="nomPro" class="java.lang.String">
@@ -24,6 +26,9 @@ ORDER BY p.corta,m.nomPro]]>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="corta" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="estado" class="java.lang.String">
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<background>
@@ -110,6 +115,20 @@ ORDER BY p.corta,m.nomPro]]>
 				</textElement>
 				<text><![CDATA[Ticket]]></text>
 			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="478" y="0" width="52" height="20" backcolor="#CCCCCC" uuid="35d5f036-d3e4-4825-a53a-1e1024cc2c7e"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Estado]]></text>
+			</staticText>
 		</band>
 	</columnHeader>
 	<detail>
@@ -127,8 +146,12 @@ ORDER BY p.corta,m.nomPro]]>
 				<textFieldExpression><![CDATA[$F{canped}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="426" y="0" width="100" height="20" uuid="db04c007-49be-42e9-8c83-9c9dbf8feb4d"/>
+				<reportElement x="426" y="0" width="52" height="20" uuid="db04c007-49be-42e9-8c83-9c9dbf8feb4d"/>
 				<textFieldExpression><![CDATA[$F{ticketId}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="481" y="0" width="52" height="20" uuid="5187d67f-8853-42e0-a674-c44406542735"/>
+				<textFieldExpression><![CDATA[$F{estado}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

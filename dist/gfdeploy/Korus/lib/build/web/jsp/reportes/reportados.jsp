@@ -85,7 +85,7 @@
                         <%-- Categoria--%> 
                         <td  class='tabla_detalle_columna_izquierda' > <select required onchange="categoria(this);"  id="cmb_categoria" name="cmb_categoria"  >
                         <option value="0"> Todos  </option>
-                        <c:forEach var="row" items="${ticket.categorias}">
+                        <c:forEach var="row" items="${ticket.categorias_reporte}">
                                 <option value="<c:out value="${row.categoriaId}"/>">
                                      <c:out value="${row.descripcion}"/>
                                 </option>

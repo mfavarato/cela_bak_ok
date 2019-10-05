@@ -103,7 +103,9 @@ FROM `ptovta` ptovta
   AND (floor.`floorId`   = $P{brand} OR $P{brand} = 0)
   AND (room.`roomId`     = $P{room}  OR $P{room} = 0)
   AND (ticket.`categoriaId`    = $P{categoria}  OR $P{categoria} = 0)
-  AND ticket.`estado_estadoId` = $P{estado}]]>
+  AND ticket.`estado_estadoId` = $P{estado}
+  AND  ptovta.`contrato` ='si'
+  AND ticket.`categoriaId`!=6]]>
 	</queryString>
 	<field name="incidencia_descripcion" class="java.lang.String"/>
 	<field name="floor_floorId" class="java.lang.Integer"/>
@@ -207,7 +209,7 @@ FROM `ptovta` ptovta
 				<reportElement x="86" y="8" width="206" height="96" uuid="b1dc55e7-a112-4b78-ab5a-da966fc6afa7"/>
 			</rectangle>
 			<textField>
-				<reportElement style="table" x="88" y="25" width="195" height="19" uuid="0cb06b26-3568-4b9c-a5d4-bd6e62e9c4aa"/>
+				<reportElement style="table" x="88" y="24" width="195" height="27" uuid="0cb06b26-3568-4b9c-a5d4-bd6e62e9c4aa"/>
 				<box>
 					<pen lineWidth="0.0"/>
 					<topPen lineWidth="0.0"/>
@@ -215,7 +217,7 @@ FROM `ptovta` ptovta
 					<bottomPen lineWidth="0.0"/>
 					<rightPen lineWidth="0.0"/>
 				</box>
-				<textElement verticalAlignment="Middle">
+				<textElement verticalAlignment="Top">
 					<font size="11" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{incidencia_descripcion}]]></textFieldExpression>
@@ -303,7 +305,7 @@ FROM `ptovta` ptovta
 				<reportElement x="86" y="86" width="206" height="77" uuid="a4258401-55ef-494b-a924-7b07b2550916"/>
 			</rectangle>
 			<staticText>
-				<reportElement style="table" mode="Opaque" x="88" y="5" width="198" height="19" forecolor="#000000" backcolor="#FFFFFF" uuid="d9e44f6d-b204-4477-8e8d-7b91ea05f303"/>
+				<reportElement style="table" mode="Opaque" x="88" y="10" width="198" height="16" forecolor="#000000" backcolor="#FFFFFF" uuid="d9e44f6d-b204-4477-8e8d-7b91ea05f303"/>
 				<box>
 					<pen lineStyle="Solid" lineColor="#FFFFFF"/>
 					<topPen lineStyle="Solid" lineColor="#FFFFFF"/>
@@ -312,13 +314,13 @@ FROM `ptovta` ptovta
 					<rightPen lineStyle="Solid" lineColor="#FFFFFF"/>
 				</box>
 				<textElement verticalAlignment="Top" rotation="None" markup="none">
-					<font fontName="SansSerif" size="15" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Courier-Bold" pdfEncoding="Cp1250" isPdfEmbedded="true"/>
+					<font fontName="SansSerif" size="12" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Courier-Bold" pdfEncoding="Cp1250" isPdfEmbedded="true"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<text><![CDATA[Incidencia]]></text>
 			</staticText>
 			<staticText>
-				<reportElement style="table" mode="Opaque" x="91" y="89" width="171" height="22" forecolor="#000000" backcolor="#FFFFFF" uuid="094640f7-1940-4bb8-ad27-5ee4aca5ad5d"/>
+				<reportElement style="table" mode="Opaque" x="91" y="89" width="171" height="20" forecolor="#000000" backcolor="#FFFFFF" uuid="094640f7-1940-4bb8-ad27-5ee4aca5ad5d"/>
 				<box>
 					<pen lineStyle="Solid" lineColor="#FFFFFF"/>
 					<topPen lineStyle="Solid" lineColor="#FFFFFF"/>
@@ -327,7 +329,7 @@ FROM `ptovta` ptovta
 					<rightPen lineStyle="Solid" lineColor="#FFFFFF"/>
 				</box>
 				<textElement verticalAlignment="Top" rotation="None" markup="none">
-					<font fontName="SansSerif" size="15" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Courier-Bold" pdfEncoding="Cp1250" isPdfEmbedded="true"/>
+					<font fontName="SansSerif" size="12" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Courier-Bold" pdfEncoding="Cp1250" isPdfEmbedded="true"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<text><![CDATA[Actividad]]></text>
@@ -354,14 +356,6 @@ FROM `ptovta` ptovta
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ticket_fecreg}]]></textFieldExpression>
 			</textField>
-			<subreport>
-				<reportElement x="86" y="109" width="199" height="52" uuid="b8632965-71da-4675-ac29-374c6697bee2"/>
-				<subreportParameter name="ticketId">
-					<subreportParameterExpression><![CDATA[$F{ticket_ticketId}]]></subreportParameterExpression>
-				</subreportParameter>
-				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["subInforme.jasper"]]></subreportExpression>
-			</subreport>
 			<textField pattern="" isBlankWhenNull="false">
 				<reportElement mode="Transparent" x="38" y="114" width="36" height="15" forecolor="#000000" backcolor="#FFFFFF" uuid="1319a893-c79f-4bff-af4c-639c1f6a85cc"/>
 				<textElement verticalAlignment="Top" rotation="None" markup="none">
@@ -391,12 +385,20 @@ FROM `ptovta` ptovta
 				<imageExpression><![CDATA[$F{ticket_imgDespues}]]></imageExpression>
 			</image>
 			<textField>
-				<reportElement x="87" y="43" width="194" height="25" uuid="6e8bbdea-f8b3-427d-a42a-3eaf50fa7e05"/>
-				<textElement verticalAlignment="Middle">
+				<reportElement x="88" y="52" width="194" height="31" uuid="6e8bbdea-f8b3-427d-a42a-3eaf50fa7e05"/>
+				<textElement verticalAlignment="Top">
 					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ticket_descripcion}]]></textFieldExpression>
 			</textField>
+			<subreport>
+				<reportElement x="89" y="101" width="200" height="51" uuid="50422d68-afe2-49bb-af1b-31a7e96821d4"/>
+				<subreportParameter name="ticketId">
+					<subreportParameterExpression><![CDATA[$F{ticket_ticketId}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["subReportados.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 	</detail>
 	<columnFooter>

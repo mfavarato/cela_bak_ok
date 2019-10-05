@@ -25,5 +25,6 @@ public interface CategoriaFacadeLocal {
     public Categoria find(Object id);
 
     public List<Categoria> findAll();
+    public List<Categoria> findAll_reporte() ; 
     
 }

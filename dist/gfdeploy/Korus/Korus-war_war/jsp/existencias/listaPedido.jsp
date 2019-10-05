@@ -61,8 +61,8 @@
             <tr  class='tabla_simple_cabecera' >
                 <th  align="center">Pedido</th>
                 <th  align="center">Fecha</th>
-                <th  width="45%" align="center">Descripción</th>
-                <th  width="15%" align="center">Estado</th>
+                <th  width="35%" align="center">Observacion</th>
+                <th class="filter-select"  width="15%" align="center">Estado</th>
                 
                 <th width="5%">Editar</th>
             </tr>

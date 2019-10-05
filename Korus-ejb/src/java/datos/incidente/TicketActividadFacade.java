@@ -70,7 +70,7 @@ public class TicketActividadFacade extends AbstractFacade<TicketActividad> imple
             + "FROM Ticket t  "
             + "LEFT JOIN t.ptoVtaptoVtaId p "
             + "JOIN t.ticketActividadCollection a "
-            + "WHERE a.estado=0 AND t.estadoestadoId.estadoId=100 "
+            + "WHERE a.estado=0 AND t.estadoestadoId.estadoId=100 AND p.contrato='si' "
             + "GROUP BY t.ptoVtaptoVtaId.centrocentroId.centroId,t.ptoVtaptoVtaId.roomroomId.roomId ");
             return q.getResultList();
     }
@@ -80,7 +80,7 @@ public class TicketActividadFacade extends AbstractFacade<TicketActividad> imple
             + "JOIN  t.ptoVtaptoVtaId p "
             + "JOIN  t.estadoestadoId e "
             + "WHERE p.centrocentroId.centroId=:id1 AND "
-            + "p.roomroomId.roomId=:id2 AND o.estado=0 AND e.estadoId=100  " );
+            + "p.roomroomId.roomId=:id2 AND o.estado=0 AND e.estadoId=100  AND p.contrato='si'  " );
               q.setParameter("id1", centroId);
               q.setParameter("id2", roomId);
       return q.getResultList();

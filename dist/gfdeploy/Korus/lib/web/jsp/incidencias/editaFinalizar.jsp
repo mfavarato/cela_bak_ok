@@ -169,7 +169,7 @@
                             <c:forEach var="row" items="${ticket.getFotos_despues(ticket.ticket.ticketId)}">
                                 <span class="container2" style="position:relative">
                                     <img  src="data:image/jpeg;base64,${row.base64}" >
-                                    <input style="position:absolute; top:0; left:10 ;transform: scale(1.5)" class='despues' type='checkbox' id='${row.imagenid}' name='${row.imagenid}' ${fn:length(ticket.getFotos_antes(ticket.ticket.ticketId))==1 ? "checked" : row.defa==1 ? "checked" : ""} >
+                                    <input style="position:absolute; top:0; left:10 ;transform: scale(1.5)" class='despues' type='checkbox' id='${row.imagenid}' name='${row.imagenid}' ${row.defa==1 ? "checked" : ""} >
                                 </span>    
                             </c:forEach>
                     </table>
@@ -182,9 +182,18 @@
     <script type="text/javascript">
         submitFormCount= 0;        
         $(document).ready(function() {
-            //var today = new Date().toISOString().split('T')[0];
-            //$('#dat_fin').val(today);
-            //
+            var d = false;
+            $("input.despues[type=checkbox]").each(function(){
+              if(this.checked){
+                d = true;
+              }
+            });
+            if (!d) {
+                alert("ok");
+                $('input.antes[type=checkbox]').first().(this).prop('checked', true);
+            }
+                
+            
             $("input.antes[type=checkbox]").change(function() {
                 $('input[class=antes]:checked').not(this).prop('checked', false);
             }); 

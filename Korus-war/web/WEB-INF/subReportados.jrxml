@@ -21,11 +21,11 @@ FROM
      `ticket_actividad` ticket_actividad
 INNER JOIN
      `tipserv` tipserv ON ticket_actividad.`tipServId`= tipserv.`tipServId`
-INNER JOIN
+LEFT OUTER JOIN
       tipserv_material m ON m.tipservId =  tipserv.`tipServId`
-INNER JOIN
+LEFT OUTER JOIN
       exi_maepro p ON p.codpro = m.codprod
-WHERE ticket_actividad.`ticketid`= $P{ticketId} AND ticket_actividad.`estado` =1]]>
+WHERE ticket_actividad.`ticketid`= $P{ticketId}]]>
 	</queryString>
 	<field name="ticket_actividad_ticket_actividadId" class="java.lang.Integer"/>
 	<field name="ticket_actividad_ticketid" class="java.lang.Integer"/>
@@ -41,27 +41,30 @@ WHERE ticket_actividad.`ticketid`= $P{ticketId} AND ticket_actividad.`estado` =1
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="43" splitType="Stretch">
-			<textField isStretchWithOverflow="true">
-				<reportElement x="3" y="1" width="289" height="20" uuid="ebc9fa3b-335d-41ee-b3d3-d8ac6dc3230c"/>
+		<band height="45" splitType="Stretch">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="3" y="1" width="196" height="24" uuid="ebc9fa3b-335d-41ee-b3d3-d8ac6dc3230c"/>
 				<textElement>
-					<font size="12"/>
+					<font size="11"/>
+					<paragraph lineSpacing="Proportional"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{tipserv_descripcion}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="23" y="21" width="269" height="20" uuid="0c0f4752-b198-4cbb-86e7-f41ab04b0006"/>
+			<textField isBlankWhenNull="true">
+				<reportElement x="23" y="25" width="176" height="20" uuid="0c0f4752-b198-4cbb-86e7-f41ab04b0006"/>
 				<textElement>
-					<font size="12"/>
+					<font size="11"/>
+					<paragraph lineSpacing="Proportional"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{nompro}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="3" y="21" width="20" height="20" uuid="69f136fd-e6e6-47dd-80da-e546e5685ab3"/>
+			<textField isBlankWhenNull="true">
+				<reportElement x="3" y="25" width="20" height="20" uuid="69f136fd-e6e6-47dd-80da-e546e5685ab3"/>
 				<textElement>
 					<font size="12"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{ticket_actividad_canped}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[( $F{nompro}.equals(null) ? "" :$F{ticket_actividad_canped}  )
+]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

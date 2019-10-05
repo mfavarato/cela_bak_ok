@@ -39,5 +39,10 @@ public class CategoriaFacade extends AbstractFacade<Categoria> implements Catego
               + "ORDER BY o.descripcion");
         return q.getResultList();        
     }
+    public List<Categoria> findAll_reporte() { // todos menos tercerizacion
+      Query q = em.createQuery("select o from Categoria o WHERE o.categoriaId != 6  " 
+              + " ORDER BY o.descripcion");
+        return q.getResultList();        
+    }
     
 }

@@ -1157,6 +1157,10 @@ public class TicketAction {
         List<datos.incidente.Categoria> categorias = categoriaFacadeLocal.findAll();
         return categorias;
     }
+     public List<datos.incidente.Categoria> getCategorias_reporte() {
+        List<datos.incidente.Categoria> categorias_reporte = categoriaFacadeLocal.findAll_reporte();
+        return categorias_reporte;
+    }
      public List<datos.incidente.TicketMaterial> getMateriales(Integer ticketId) {
         List<datos.incidente.TicketMaterial> materiales = ticketmaterialFacadeLocal.findMaterial(ticketId);
         return materiales;

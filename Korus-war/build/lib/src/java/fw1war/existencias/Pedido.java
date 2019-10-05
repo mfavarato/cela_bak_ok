@@ -243,7 +243,7 @@ public class Pedido {
                         for (TipservMaterial material : materiales) { // materiales x actividad
                             String codigo = material.getTipservMaterialPK().getCodprod();
                             Float cantidad = actividad.getCanped();
-                            map.compute(codigo, (key, value) -> value == null ? 1 : value + cantidad);
+                            map.compute(codigo, (key, value) -> value == null ? cantidad : value + cantidad);
                             actividad.setPedido(t_pedcab.getNumped()); // atendido
                             ticketactividadFacadeLocal.edit(actividad);                    
                         }
