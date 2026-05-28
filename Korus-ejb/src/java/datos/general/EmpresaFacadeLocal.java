@@ -7,7 +7,6 @@ package datos.general;
 
 import java.util.List;
 import javax.ejb.Local;
-import javax.persistence.EntityManager;
 
 /**
  *
@@ -24,8 +23,5 @@ public interface EmpresaFacadeLocal {
     void remove(Empresa empresa);
     
     List<Empresa> findAll();
-   public Empresa findById(Integer id) ;
-
-   
-   
+    public Empresa findById(Integer id) ;
 }

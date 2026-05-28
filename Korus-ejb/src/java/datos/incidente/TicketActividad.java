@@ -11,6 +11,7 @@ import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -42,23 +43,44 @@ public class TicketActividad implements Serializable {
     @Size(max = 5)
     @Column(name = "estado", length = 5)
     private String estado;
-    @Column(name = "fecdiag")
+    
+    @Column(name = "fecdiag")    
     @Temporal(TemporalType.DATE)
     private Date fecdiag;
 
     @Column(name = "fecatn")
     @Temporal(TemporalType.DATE)
     private Date fecatn;
+    
+    @Column(name = "fecrecep")
+    @Temporal(TemporalType.DATE)
+    private Date fecrecep;
+            
+    @Column(name = "observaciones")
+    private String observaciones;
+    private Double precio;
     private Integer pedido;
+
+    public Double getPrecio() {
+        return precio;
+    }
+
+    public void setPrecio(Double precio) {
+        this.precio = precio;
+    }
     
-    
-    @JoinColumn(name = "ticketid", referencedColumnName = "ticketId")
-    @ManyToOne
+    //&@JoinColumn(name = "ticketid", referencedColumnName = "ticketId")
+    @JoinColumn(nullable = true, columnDefinition="integer", name="ticketid")    
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private Ticket ticketid;
     
     @JoinColumn(name = "tipServId", referencedColumnName = "tipServId")
     @ManyToOne
     private Tipserv tipServId;
+
+    //@JoinColumn(name = "numdoc", referencedColumnName = "dni")
+    //@ManyToOne
+    //private Dni numdoc;
 
     public TicketActividad() {
     }
@@ -154,6 +176,22 @@ public class TicketActividad implements Serializable {
 
     public void setPedido(Integer pedido) {
         this.pedido = pedido;
+    }
+
+    public Date getFecrecep() {
+        return fecrecep;
+    }
+
+    public void setFecrecep(Date fecrecep) {
+        this.fecrecep = fecrecep;
+    }
+
+    public String getObservaciones() {
+        return observaciones;
+    }
+
+    public void setObservaciones(String observaciones) {
+        this.observaciones = observaciones;
     }
 
 }

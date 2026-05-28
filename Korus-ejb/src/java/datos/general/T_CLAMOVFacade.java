@@ -6,9 +6,13 @@
 
 package datos.general;
 
+import javax.annotation.Resource;
+import javax.ejb.SessionContext;
 import javax.ejb.Stateless;
+import javax.inject.Inject;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
+import javax.servlet.http.HttpSession;
 
 /**
  *
@@ -16,14 +20,25 @@ import javax.persistence.PersistenceContext;
  */
 @Stateless
 public class T_CLAMOVFacade extends AbstractFacade<T_CLAMOV> implements T_CLAMOVFacadeLocal {
+    @Resource
+    private SessionContext sessionContext;
+    
+    @Inject
+    private HttpSession httpSession;   
+
     @PersistenceContext(unitName = "cela-ejbPU")
-    private EntityManager em;
+    private EntityManager em1;
+    @PersistenceContext(unitName = "puma-ejbPU")
+    private EntityManager em2;
 
     @Override
     protected EntityManager getEntityManager() {
-        return em;
+        if (httpSession.getAttribute("pu").equals("cela-ejbPU")) {
+            return em1;
+        } else {
+            return em2;
+        }    
     }
-
     public T_CLAMOVFacade() {
         super(T_CLAMOV.class);
     }

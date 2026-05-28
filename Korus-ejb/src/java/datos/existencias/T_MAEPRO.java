@@ -81,9 +81,12 @@ public class T_MAEPRO implements Serializable {
     @Column(name = "cosuni")
     private Float cosuni;
     private Float precio;
+    private Float preciario;
+    
     @JoinColumn(name = "tipPro", referencedColumnName = "tipPro")
     @ManyToOne
     private T_TIPPRO tipPro;
+
 
     public T_MAEPRO() {
     }
@@ -227,6 +230,14 @@ public class T_MAEPRO implements Serializable {
 
     public void setPrecio(Float precio) {
         this.precio = precio;
+    }
+
+    public Float getPreciario() {
+        return preciario;
+    }
+
+    public void setPreciario(Float preciario) {
+        this.preciario = preciario;
     }
     
 }

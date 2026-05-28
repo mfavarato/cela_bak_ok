@@ -32,4 +32,5 @@ public interface TicketActividadFacadeLocal {
     public Date maxFecAtn(int ticketid);      
     public List paraComprar() ;
     public List<TicketActividad> findByCentroRoom(Integer centroId,Integer roomId);
+    public List<TicketActividad> listaRecepcionAndroid(Integer ptovtaid ) ;
 }

@@ -12,13 +12,17 @@ import java.util.Date;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.annotation.Resource;
+import javax.ejb.SessionContext;
 import javax.ejb.Stateless;
+import javax.inject.Inject;
 import javax.naming.Context;
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
+import javax.servlet.http.HttpSession;
 
 
 /**
@@ -28,14 +32,25 @@ import javax.persistence.Query;
 @Stateless
 public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacadeLocal {
     
+    @Resource
+    private SessionContext sessionContext;
+    
+    @Inject
+    private HttpSession httpSession;   
+
     @PersistenceContext(unitName = "cela-ejbPU")
-    private EntityManager em;
-        
+    private EntityManager em1;
+    @PersistenceContext(unitName = "puma-ejbPU")
+    private EntityManager em2;
+
     @Override
     protected EntityManager getEntityManager() {
-        return em;
-    }    
-
+        if (httpSession.getAttribute("pu").equals("cela-ejbPU")) {
+            return em1;
+        } else {
+            return em2;
+        }    
+    }
 
     public TicketFacade() {
         super(Ticket.class);
@@ -43,7 +58,7 @@ public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacad
 
     
     public Integer ultimo() { //  
-      Query q = em.createQuery("select MAX(t.ticketId) from Ticket t ");
+      Query q = getEntityManager().createQuery("select MAX(t.ticketId) from Ticket t ");
         if (q.getResultList().get(0) != null ) {
             int siguiente =  (int) q.getSingleResult() ;
             return  siguiente;        
@@ -53,7 +68,7 @@ public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacad
     }    
     
     public List<Ticket> findByptoVtaId(Integer ptoVtaId, int limit) { //  reportados por: centro + room + floor
-      Query q = em.createQuery("select t from Ticket t "
+      Query q = getEntityManager().createQuery("select t from Ticket t "
               + "WHERE t.ptoVtaptoVtaId.ptoVtaId=:id1 and t.estadoestadoId.estadoId=100 and t.fecprog = null"
               + " ORDER BY t.ticketId DESC " );
       
@@ -61,14 +76,14 @@ public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacad
         return q.setMaxResults(limit).getResultList();
     }    
     public List<Ticket> findByfinalizar(Integer ptoVtaId, int limit) { // autorizados por finalizar
-      Query q = em.createQuery("select t from Ticket t "
+      Query q = getEntityManager().createQuery("select t from Ticket t "
               + "WHERE t.ptoVtaptoVtaId.ptoVtaId=:id1 and t.estadoestadoId.estadoId=400"); // programado
         q.setParameter("id1", ptoVtaId);        
         return q.setMaxResults(limit).getResultList();
     }    
    // antes
    public byte[] getImageAntes(Integer ticketId) {
-       Query q = em.createQuery("select o.imgAntes from Ticket as o "+
+       Query q = getEntityManager().createQuery("select o.imgAntes from Ticket as o "+
                 " where o.ticketId=:id  ");
         q.setParameter("id", ticketId);
         if(q.getResultList()!=null && q.getResultList()!=null && q.getResultList().size()>0 ){
@@ -78,7 +93,7 @@ public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacad
         }
     }
    public byte[] getImageAntes1(Integer ticketId) {
-       Query q = em.createQuery("select o.imgAntes1 from Ticket as o "+
+       Query q = getEntityManager().createQuery("select o.imgAntes1 from Ticket as o "+
                 " where o.ticketId=:id  ");
         q.setParameter("id", ticketId);
         if(q.getResultList()!=null && q.getResultList()!=null && q.getResultList().size()>0 ){
@@ -88,7 +103,7 @@ public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacad
         }
     }
    public byte[] getImageAntes2(Integer ticketId) {
-       Query q = em.createQuery("select o.imgAntes2 from Ticket as o "+
+       Query q = getEntityManager().createQuery("select o.imgAntes2 from Ticket as o "+
                 " where o.ticketId=:id  ");
         q.setParameter("id", ticketId);
         if(q.getResultList()!=null && q.getResultList()!=null && q.getResultList().size()>0 ){
@@ -98,7 +113,7 @@ public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacad
         }
     }
    public byte[] getImageAntes3(Integer ticketId) {
-       Query q = em.createQuery("select o.imgAntes3 from Ticket as o "+
+       Query q = getEntityManager().createQuery("select o.imgAntes3 from Ticket as o "+
                 " where o.ticketId=:id  ");
         q.setParameter("id", ticketId);
         if(q.getResultList()!=null && q.getResultList()!=null && q.getResultList().size()>0 ){
@@ -109,7 +124,7 @@ public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacad
     }
 /// img despues   
    public byte[] getImageDespues(Integer ticketId) {
-       Query q = em.createQuery("select o.imgDespues from Ticket as o "+
+       Query q = getEntityManager().createQuery("select o.imgDespues from Ticket as o "+
                 " where o.ticketId=:id  ");
         q.setParameter("id", ticketId);
         if(q.getResultList()!=null && q.getResultList()!=null && q.getResultList().size()>0 ){
@@ -119,7 +134,7 @@ public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacad
         }
     }
    public byte[] getImageDespues1(Integer ticketId) {
-       Query q = em.createQuery("select o.imgDespues1 from Ticket as o "+
+       Query q = getEntityManager().createQuery("select o.imgDespues1 from Ticket as o "+
                 " where o.ticketId=:id  ");
         q.setParameter("id", ticketId);
         if(q.getResultList()!=null && q.getResultList()!=null && q.getResultList().size()>0 ){
@@ -129,7 +144,7 @@ public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacad
         }
     }
    public byte[] getImageDespues2(Integer ticketId) {
-       Query q = em.createQuery("select o.imgDespues2 from Ticket as o "+
+       Query q = getEntityManager().createQuery("select o.imgDespues2 from Ticket as o "+
                 " where o.ticketId=:id  ");
         q.setParameter("id", ticketId);
         if(q.getResultList()!=null && q.getResultList()!=null && q.getResultList().size()>0 ){
@@ -139,7 +154,7 @@ public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacad
         }
     }
    public byte[] getImageDespues3(Integer ticketId) {
-       Query q = em.createQuery("select o.imgDespues3 from Ticket as o "+
+       Query q = getEntityManager().createQuery("select o.imgDespues3 from Ticket as o "+
                 " where o.ticketId=:id  ");
         q.setParameter("id", ticketId);
         if(q.getResultList()!=null && q.getResultList()!=null && q.getResultList().size()>0 ){
@@ -149,7 +164,7 @@ public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacad
         }
     }
     public List<Ticket> findByFechaProgramada(int responsable, Date fecha) {
-      Query q = em.createQuery("select t from Ticket t "
+      Query q = getEntityManager().createQuery("select t from Ticket t "
               + "WHERE t.fecprog=:id2 and t.responsabe=:id1" );
         q.setParameter("id1", responsable);        
         q.setParameter("id2", fecha);        
@@ -158,7 +173,7 @@ public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacad
          
     public List<Ticket> findTicketMes(int mes) {
         
-      Query q = em.createQuery("select t from Ticket t "
+      Query q = getEntityManager().createQuery("select t from Ticket t "
               + "WHERE t.mes=:id1 and t.estadoestadoId.estadoId in (300,400,900) and EXTRACT(YEAR, t.fecprog))=2019 "
               + "and t.calendario != null and t.fecprog != null " ); // agenda
         q.setParameter("id1", mes);        
@@ -166,27 +181,27 @@ public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacad
     }         
     public List<Ticket> findTicketsTurno(int mes, String id) {
         
-      Query q = em.createQuery("select t from Ticket t "
+      Query q = getEntityManager().createQuery("select t from Ticket t "
               + "WHERE t.mes=:id1 and t.calendario=:id2" );
         q.setParameter("id1", mes);        
         q.setParameter("id2", id);        
         return q.getResultList();
     }         
     public List<Ticket> findByEstado(Integer estadoId, int limit) {
-      Query q = em.createQuery("select t from Ticket t "
+      Query q = getEntityManager().createQuery("select t from Ticket t "
               + "WHERE t.estadoestadoId.estadoId=:id1");
         q.setParameter("id1", estadoId);        
         return q.setMaxResults(limit).getResultList();
     }
     public List<Ticket> groupByContactoId() { // programados
-      Query q = em.createQuery("select t from Ticket t "
+      Query q = getEntityManager().createQuery("select t from Ticket t "
               + "WHERE t.estadoestadoId.estadoId=400 "
               + "GROUP BY t.ptoVtaptoVtaId.contactoId1 ");
         return q.getResultList();
     }
          
     public List<Ticket> puntosDeVenta(int contactoId) { // programados
-      Query q = em.createQuery("select t from Ticket t "
+      Query q = getEntityManager().createQuery("select t from Ticket t "
               + " WHERE t.estadoestadoId.estadoId=400 "
               + " AND t.ptoVtaptoVtaId.contactoId1=:id1 "
               + " ORDER BY t.ptoVtaptoVtaId.roomroomId.roomId ");
@@ -194,7 +209,7 @@ public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacad
         return q.getResultList();
     }
     public List<Ticket> findNextPos(Integer ticketId, Integer ptoVtaId) { // siguiente
-      Query q = em.createQuery("select t from Ticket t "
+      Query q = getEntityManager().createQuery("select t from Ticket t "
               + "WHERE t.ptoVtaptoVtaId.ptoVtaId=:id2 "
               + " and t.estadoestadoId.estadoId=100"
               + " and t.ticketId >:id1 ");
@@ -203,7 +218,7 @@ public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacad
         return q.getResultList();
     }
     public List<Ticket> findNextRoomFloor(Integer ticketId,Integer centroId,Integer roomId) { // reportados por: centro + room
-      Query q = em.createQuery("select t from Ticket t "
+      Query q = getEntityManager().createQuery("select t from Ticket t "
               + "WHERE t.ptoVtaptoVtaId.roomroomId.roomId=:id1 and t.ptoVtaptoVtaId.centrocentroId.centroId=:id2 and t.estadoestadoId.estadoId=100"
               + " and t.ticketId !=:id3");
         q.setParameter("id1", roomId);        
@@ -212,7 +227,7 @@ public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacad
         return q.getResultList();
     }
     public List<Ticket> findNextCentro(Integer ticketId,Integer centroId) { // reportados por: centro
-      Query q = em.createQuery("select t from Ticket t "
+      Query q = getEntityManager().createQuery("select t from Ticket t "
               + "WHERE t.ptoVtaptoVtaId.centrocentroId.centroId=:id1 and t.estadoestadoId.estadoId=100 "
               + " and t.ticketId >:id2"
               + " ORDER BY "
@@ -224,7 +239,7 @@ public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacad
     }
     
     public List<Ticket> findBackPos(Integer ticketId, Integer ptoVtaId) { // retrocede
-      Query q = em.createQuery("select t from Ticket t "
+      Query q = getEntityManager().createQuery("select t from Ticket t "
               + "WHERE t.ptoVtaptoVtaId.ptoVtaId=:id2 "
               + " and t.estadoestadoId.estadoId=100"
               + " and t.ticketId <:id1 ");
@@ -233,12 +248,12 @@ public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacad
         return q.getResultList();
     }
     public List<Ticket> findVip() {
-      Query q = em.createQuery("select t from Ticket t "
+      Query q = getEntityManager().createQuery("select t from Ticket t "
               + "WHERE t.userId IN ( select s.valor from T_TABDET s where s.codtab='USER_VIP') ");
         return q.getResultList();
     }
     public List<Ticket> consulta(Date desde, Date hasta, String filtro, int limit) {
-      Query q = em.createQuery("select t from Ticket t "
+      Query q = getEntityManager().createQuery("select t from Ticket t "
               + "WHERE t.fecreg >= :id1 AND t.fecreg <= :id2 AND " + filtro );
         q.setParameter("id1", desde);        
         q.setParameter("id2", hasta);              
@@ -248,7 +263,7 @@ public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacad
     SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         try {
             Date fecprog = sdf.parse(fecha);
-            Query q = em.createQuery("select t from Ticket t "
+            Query q = getEntityManager().createQuery("select t from Ticket t "
             + "WHERE t.fecprog=:id1 and t.turno=:id2 and t.estadoestadoId.estadoId=500"
             + " GROUP BY t.responsable" );
             q.setParameter("id1", fecprog);        
@@ -260,7 +275,7 @@ public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacad
         return null;    
     }         
     public List<Ticket> findByProgramar(int limit) {
-      Query q = em.createQuery("select t from Ticket t "
+      Query q = getEntityManager().createQuery("select t from Ticket t "
               + "WHERE t.estadoestadoId.estadoId=:id1 OR  t.estadoestadoId.estadoId=:id2 ");
         q.setParameter("id1", 100);        
         q.setParameter("id2", 300);        
@@ -268,69 +283,69 @@ public class TicketFacade extends AbstractFacade<Ticket> implements  TicketFacad
     }
     public List<Estado> distinctEstados(String desde, String hasta) {
     SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");     
-    Query q = em.createQuery("select DISTINCT(t.estadoestadoId) from Ticket t " );
+    Query q = getEntityManager().createQuery("select DISTINCT(t.estadoestadoId) from Ticket t " );
         return q.getResultList();
     }
     public List<Centro> distinctCentros(String desde, String hasta) {
     SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd"); 
-    Query q = em.createQuery("select DISTINCT(t.ptoVtaptoVtaId.centrocentroId) from Ticket t ");
+    Query q = getEntityManager().createQuery("select DISTINCT(t.ptoVtaptoVtaId.centrocentroId) from Ticket t ");
         return q.getResultList();
     }
     public List<Room> distinctRooms(String desde, String hasta) {
     SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");     
-    Query q = em.createQuery("select DISTINCT(t.ptoVtaptoVtaId.roomroomId) from Ticket t ");
+    Query q = getEntityManager().createQuery("select DISTINCT(t.ptoVtaptoVtaId.roomroomId) from Ticket t ");
         return q.getResultList();
     }    
     public List<Floor> distinctFloors(String desde, String hasta) {
     SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");     
-    Query q = em.createQuery("select DISTINCT(t.ptoVtaptoVtaId.floorfloorId) from Ticket t ");
+    Query q = getEntityManager().createQuery("select DISTINCT(t.ptoVtaptoVtaId.floorfloorId) from Ticket t ");
         return q.getResultList();
     }    
     public List<Categoria> distinctCategorias(String desde, String hasta) {
     SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");     
-    Query q = em.createQuery("select DISTINCT(t.tipServtipServId.claseId.categoriaID) FROM Ticket t " );
+    Query q = getEntityManager().createQuery("select DISTINCT(t.tipServtipServId.claseId.categoriaID) FROM Ticket t " );
         return q.getResultList();
     }   
     public List<Clase> distinctClases(String desde, String hasta) {
     SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");     
-    Query q = em.createQuery("select DISTINCT(t.tipServtipServId.claseId) FROM Ticket t ");
+    Query q = getEntityManager().createQuery("select DISTINCT(t.tipServtipServId.claseId) FROM Ticket t ");
         return q.getResultList();
     }    
     public List<Tipserv> distinctTipos(String desde, String hasta) {
     SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");     
-    Query q = em.createQuery("select DISTINCT(t.tipServtipServId) FROM Ticket t ");
+    Query q = getEntityManager().createQuery("select DISTINCT(t.tipServtipServId) FROM Ticket t ");
         return q.getResultList();
     }    
     public List<Ticket> findByAnular(int limit) {
-      Query q = em.createQuery("select t from Ticket t "
+      Query q = getEntityManager().createQuery("select t from Ticket t "
               + "WHERE t.estadoestadoId.estadoId!=:id1 ORDER BY t.ticketId DESC   ");
         q.setParameter("id1", 999);        
         return q.setMaxResults(limit).getResultList();
     }
     public List<Ticket> findFinalizados(int limit) {
-      Query q = em.createQuery("select t from Ticket t "
+      Query q = getEntityManager().createQuery("select t from Ticket t "
               + "WHERE t.estadoestadoId.estadoId=:id1 OR t.estadoestadoId.estadoId=:id2 ");
         q.setParameter("id1", 500);        
         q.setParameter("id2", 900);        
         return q.setMaxResults(limit).getResultList();
     }
     public List<Ticket> findAll(int limit) {
-      Query q = em.createQuery("select o from Ticket o ORDER BY o.ticketId DESC ");
+      Query q = getEntityManager().createQuery("select o from Ticket o ORDER BY o.ticketId DESC ");
       return q.setMaxResults(limit).getResultList();
     }  
     public List<Ticket> findAtender() {
-        Query q = em.createQuery("select t from Ticket t "
+        Query q = getEntityManager().createQuery("select t from Ticket t "
               + "INNER JOIN TicketActividad a "
               + "WHERE a.estado='0' ");
         return q.getResultList();
     }
     public List<Ticket> listaDiagnosticados() {
-        Query q = em.createQuery("select t from Ticket t "
+        Query q = getEntityManager().createQuery("select t from Ticket t "
               + "WHERE size(t.ticketActividadCollection)>0 AND t.estadoestadoId.estadoId = 100 ");
         return q.getResultList();
     }
     public List<Ticket> siguienteFinalizar() {
-        Query q = em.createQuery("select t from Ticket t "
+        Query q = getEntityManager().createQuery("select t from Ticket t "
               + " WHERE t.estadoestadoId.estadoId<900 and t.fecprog is not null ") ;
         return q.getResultList();
     }

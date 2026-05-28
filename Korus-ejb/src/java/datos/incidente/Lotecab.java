@@ -28,7 +28,7 @@ import javax.validation.constraints.Size;
  * @author user
  */
 @Entity
-@Table(name = "lotecab", catalog = "cela", schema = "")
+@Table(name = "lotecab")
 @NamedQueries({
     @NamedQuery(name = "Lotecab.findAll", query = "SELECT l FROM Lotecab l")})
 public class Lotecab implements Serializable {

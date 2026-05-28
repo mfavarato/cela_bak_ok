@@ -19,7 +19,7 @@ import javax.persistence.Table;
  * @author user
  */
 @Entity
-@Table(name = "lotedet", catalog = "cela", schema = "")
+@Table(name = "lotedet")
 @NamedQueries({
     @NamedQuery(name = "Lotedet.findAll", query = "SELECT l FROM Lotedet l")})
 public class Lotedet implements Serializable {

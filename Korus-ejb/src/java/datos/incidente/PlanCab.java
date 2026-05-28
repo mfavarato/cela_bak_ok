@@ -27,7 +27,7 @@ import javax.persistence.TemporalType;
  * @author user
  */
 @Entity
-@Table(name = "plan_cab", catalog = "cela", schema = "")
+@Table(name = "plan_cab")
 @NamedQueries({
     @NamedQuery(name = "PlanCab.findAll", query = "SELECT p FROM PlanCab p")})
 public class PlanCab implements Serializable {

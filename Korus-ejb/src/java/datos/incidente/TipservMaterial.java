@@ -18,7 +18,7 @@ import javax.persistence.Table;
  * @author user
  */
 @Entity
-@Table(name = "tipserv_material", catalog = "cela", schema = "")
+@Table(name = "tipserv_material")
 @NamedQueries({
     @NamedQuery(name = "TipservMaterial.findAll", query = "SELECT t FROM TipservMaterial t")})
 public class TipservMaterial implements Serializable {

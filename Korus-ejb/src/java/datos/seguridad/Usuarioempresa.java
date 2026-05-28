@@ -17,7 +17,7 @@ import javax.persistence.Table;
  * @author user
  */
 @Entity
-@Table(name = "se_usuarioempresa", catalog = "cela", schema = "")
+@Table(name = "se_usuarioempresa")
 @NamedQueries({
     @NamedQuery(name = "Usuarioempresa.findAll", query = "SELECT u FROM Usuarioempresa u")})
 public class Usuarioempresa implements Serializable {

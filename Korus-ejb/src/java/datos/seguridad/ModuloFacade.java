@@ -5,10 +5,14 @@
 package datos.seguridad;
 
 import java.util.List;
+import javax.annotation.Resource;
+import javax.ejb.SessionContext;
 import javax.ejb.Stateless;
+import javax.inject.Inject;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
+import javax.servlet.http.HttpSession;
 
 /**
  *
@@ -17,24 +21,35 @@ import javax.persistence.Query;
 @Stateless
 public class ModuloFacade extends AbstractFacade<Modulo> implements ModuloFacadeLocal {
 
+    @Resource
+    private SessionContext sessionContext;
+    
+    @Inject
+    private HttpSession httpSession;   
+
     @PersistenceContext(unitName = "cela-ejbPU")
-    private EntityManager em;
+    private EntityManager em1;
+    @PersistenceContext(unitName = "puma-ejbPU")
+    private EntityManager em2;
 
     @Override
     protected EntityManager getEntityManager() {
-        return em;
+        if (httpSession.getAttribute("pu").equals("cela-ejbPU")) {
+            return em1;
+        } else {
+            return em2;
+        }    
     }
-
     public ModuloFacade() {
         super(Modulo.class);
     }
     public List<Modulo> findAll() {
-      Query q = em.createQuery("select m from Modulo m where m.estado = 1 order by m.secuencia ");
+      Query q = getEntityManager().createQuery("select m from Modulo m where m.estado = 1 order by m.secuencia ");
       return q.getResultList();
     }
 
     public List<Modulo> todos() {
-      Query q = em.createQuery("select m from Modulo m  order by m.secuencia ");
+      Query q = getEntityManager().createQuery("select m from Modulo m  order by m.secuencia ");
       return q.getResultList();
     }
 
@@ -46,7 +61,7 @@ public class ModuloFacade extends AbstractFacade<Modulo> implements ModuloFacade
               + "WHERE  o.opcionId IN (SELECT  ro.opcion.opcionId FROM Rolopcion ro "
               + "JOIN Rol r ON r.rolId=ro.rol.rolId  "
               + "WHERE ro.rol.rolId=:id1 ) ORDER BY m.secuencia";
-        Query q = em.createQuery(query);
+        Query q = getEntityManager().createQuery(query);
         q.setParameter("id1", UsuarioId);        
         return q.getResultList();
     }

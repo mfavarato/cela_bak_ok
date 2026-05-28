@@ -6,12 +6,16 @@
 package datos.general;
 
 import java.util.List;
+import javax.annotation.Resource;
+import javax.ejb.SessionContext;
 import javax.ejb.Stateless;
+import javax.inject.Inject;
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
 import javax.persistence.Persistence;
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
+import javax.servlet.http.HttpSession;
 
 /**
  *
@@ -21,24 +25,35 @@ import javax.persistence.Query;
 
 public class T_TABDETFacade extends AbstractFacade<T_TABDET> implements T_TABDETFacadeLocal {
 
+    @Resource
+    private SessionContext sessionContext;
+    
+    @Inject
+    private HttpSession httpSession;   
+
     @PersistenceContext(unitName = "cela-ejbPU")
-    private EntityManager em;
+    private EntityManager em1;
+    @PersistenceContext(unitName = "puma-ejbPU")
+    private EntityManager em2;
 
     @Override
     protected EntityManager getEntityManager() {
-        return em;
+        if (httpSession.getAttribute("pu").equals("cela-ejbPU")) {
+            return em1;
+        } else {
+            return em2;
+        }    
     }    
-    
     public T_TABDETFacade() {
         super(T_TABDET.class);
     }
     public List<T_TABDET> findFilas(String tabla) {
-       Query q = em.createQuery("SELECT o FROM  T_TABDET o WHERE  o.codtab = :id1 order by o.valor" );
+       Query q = getEntityManager().createQuery("SELECT o FROM  T_TABDET o WHERE  o.codtab = :id1 order by o.valor" );
                 q.setParameter("id1",tabla);       
      return (q.getResultList());
     }    
     public List<T_TABDET> findFeriados(String tabla, String mes ) {
-       Query q = em.createQuery("SELECT o FROM  T_TABDET o WHERE  o.codtab = :id1 and o.codespe = :id2 " );
+       Query q = getEntityManager().createQuery("SELECT o FROM  T_TABDET o WHERE  o.codtab = :id1 and o.codespe = :id2 " );
                 q.setParameter("id1",tabla);       
                 q.setParameter("id2",mes);       
      return (q.getResultList());

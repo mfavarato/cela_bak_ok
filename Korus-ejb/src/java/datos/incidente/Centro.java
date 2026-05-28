@@ -24,7 +24,7 @@ import org.json.JSONObject;
  * @author Carla
  */
 @Entity
-@Table(name = "centro", schema="cela" )
+@Table(name = "centro" )
 @NamedQueries({
     @NamedQuery(name = "Centro.findAll", query = "SELECT c FROM Centro c")})
 public class Centro implements Serializable {

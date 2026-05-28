@@ -8,10 +8,14 @@ package datos.existencias;
 
 import java.util.Date;
 import java.util.List;
+import javax.annotation.Resource;
+import javax.ejb.SessionContext;
 import javax.ejb.Stateless;
+import javax.inject.Inject;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
+import javax.servlet.http.HttpSession;
 
 /**
  *
@@ -20,13 +24,25 @@ import javax.persistence.Query;
 @Stateless
 public class T_PEDMATFacade extends AbstractFacade<T_PEDMAT> implements T_PEDMATFacadeLocal {
     
-    @PersistenceContext(unitName = "cela-ejbPU") EntityManager em;
+    @Resource
+    private SessionContext sessionContext;
     
+    @Inject
+    private HttpSession httpSession;   
+
+    @PersistenceContext(unitName = "cela-ejbPU")
+    private EntityManager em1;
+    @PersistenceContext(unitName = "puma-ejbPU")
+    private EntityManager em2;
+
     @Override
     protected EntityManager getEntityManager() {
-        return em;
+        if (httpSession.getAttribute("pu").equals("cela-ejbPU")) {
+            return em1;
+        } else {
+            return em2;
+        }    
     }
-// reeempazar em por getEntityManager()
 
     public T_PEDMATFacade() {
         super(T_PEDMAT.class);
@@ -34,19 +50,19 @@ public class T_PEDMATFacade extends AbstractFacade<T_PEDMAT> implements T_PEDMAT
     
     public void borraPedidosDelPeriodo(String periodoId)  {
         String query = "DELETE FROM T_PEDMAT as o WHERE o.origen = :id1  "; 
-        Query q = em.createQuery(query);
+        Query q = getEntityManager().createQuery(query);
         q.setParameter("id1", periodoId);
         q.executeUpdate();
     }
     public void borraOrden(String ordenId)  {
         String query = "DELETE FROM T_PEDMAT as o WHERE o.ordenId = :id1  "; 
-        Query q = em.createQuery(query);
+        Query q = getEntityManager().createQuery(query);
         q.setParameter("id1", ordenId);
         q.executeUpdate();
     }
     public int numPed()  {  // ULTIMO NUMERO CONSECUTIVO
         String query = "select MAX(o.t_PEDMATPK.pedidoId) from T_PEDMAT as o  "; 
-        Query q = em.createQuery(query);
+        Query q = getEntityManager().createQuery(query);
         if (q.getResultList().get(0) != null ) {
             return  (int) q.getSingleResult();        
         } else {
@@ -62,7 +78,7 @@ public class T_PEDMATFacade extends AbstractFacade<T_PEDMAT> implements T_PEDMAT
         if (situacion != null &&  !situacion.equals("0")) {
             query += " and o.pedSit=:id2 ";
         }
-        Query q = em.createQuery(query);
+        Query q = getEntityManager().createQuery(query);
             q.setParameter("id1", almacen);
             q.setParameter("id2", Integer.parseInt(situacion));
             List<T_PEDMAT> result = q.getResultList();
@@ -70,7 +86,7 @@ public class T_PEDMATFacade extends AbstractFacade<T_PEDMAT> implements T_PEDMAT
     }
     public List<T_PEDMAT> findPendientes() {
             String query = "select o from T_PEDMAT as o where (o.canPed - o.canAtendida) >= 0 ";
-            Query q = em.createQuery(query);
+            Query q = getEntityManager().createQuery(query);
         return  q.getResultList();
     }
     

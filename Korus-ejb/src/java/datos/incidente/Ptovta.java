@@ -79,6 +79,8 @@ public class Ptovta implements Serializable {
         jsonObj.put("room", this.roomroomId.getDescripcion());
         jsonObj.put("floorId", this.floorfloorId.getFloorId());
         jsonObj.put("floor", this.floorfloorId.getDescripcion());
+        jsonObj.put("corta", this.corta);
+        jsonObj.put("ptoVtaId", this.ptoVtaId);
         return jsonObj;
     }
     

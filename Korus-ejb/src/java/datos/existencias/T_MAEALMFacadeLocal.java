@@ -16,14 +16,14 @@ import javax.ejb.Local;
 @Local
 public interface T_MAEALMFacadeLocal {
 
-    void create(String cia, T_MAEALM t_MAEALM);
+    void create( T_MAEALM t_MAEALM);
 
-    void edit(String cia, T_MAEALM t_MAEALM);
+    void edit( T_MAEALM t_MAEALM);
 
-    void remove(String cia, T_MAEALM t_MAEALM);
+    void remove(T_MAEALM t_MAEALM);
 
-    T_MAEALM find(String cia, Object id);
+    T_MAEALM find( Object id);
 
-    List<T_MAEALM> findAll(String cia );
+    List<T_MAEALM> findAll();
 
 }

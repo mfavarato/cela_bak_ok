@@ -6,10 +6,14 @@
 package datos.incidente;
 
 import java.util.List;
+import javax.annotation.Resource;
+import javax.ejb.SessionContext;
 import javax.ejb.Stateless;
+import javax.inject.Inject;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
+import javax.servlet.http.HttpSession;
 
 /**
  *
@@ -18,11 +22,24 @@ import javax.persistence.Query;
 @Stateless
 public class CategoriaFacade extends AbstractFacade<Categoria> implements CategoriaFacadeLocal {
 
-    @PersistenceContext(unitName = "cela-ejbPU") EntityManager em;
+    @Resource
+    private SessionContext sessionContext;
+    
+    @Inject
+    private HttpSession httpSession;   
+
+    @PersistenceContext(unitName = "cela-ejbPU")
+    private EntityManager em1;
+    @PersistenceContext(unitName = "puma-ejbPU")
+    private EntityManager em2;
 
     @Override
     protected EntityManager getEntityManager() {
-        return em;
+        if (httpSession.getAttribute("pu").equals("cela-ejbPU")) {
+            return em1;
+        } else {
+            return em2;
+        }    
     }
     
 // reeempazar em por getEntityManager() */
@@ -30,17 +47,17 @@ public class CategoriaFacade extends AbstractFacade<Categoria> implements Catego
         super(Categoria.class);
     }
     public List<Ticket> findTodos() { // temporal
-      Query q = em.createQuery("select DISTINCT(t.categoriaId) from Ticket t "
+      Query q = getEntityManager().createQuery("select DISTINCT(t.categoriaId) from Ticket t "
               + "ORDER BY p.descripcion");
         return q.getResultList();        
     }
     public List<Categoria> findAll() { 
-      Query q = em.createQuery("select o from Categoria o "
+      Query q = getEntityManager().createQuery("select o from Categoria o "
               + "ORDER BY o.descripcion");
         return q.getResultList();        
     }
     public List<Categoria> findAll_reporte() { // todos menos tercerizacion
-      Query q = em.createQuery("select o from Categoria o WHERE o.categoriaId != 6  " 
+      Query q = getEntityManager().createQuery("select o from Categoria o WHERE o.categoriaId != 6  " 
               + " ORDER BY o.descripcion");
         return q.getResultList();        
     }

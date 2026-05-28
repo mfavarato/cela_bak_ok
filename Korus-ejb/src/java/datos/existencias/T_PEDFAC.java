@@ -28,7 +28,7 @@ import javax.validation.constraints.Size;
  * @author user
  */
 @Entity
-@Table(name = "exi_pedfac", catalog = "cela", schema = "")
+@Table(name = "exi_pedfac")
 @NamedQueries({
     @NamedQuery(name = "T_PEDFAC.findAll", query = "SELECT t FROM T_PEDFAC t")})
 public class T_PEDFAC implements Serializable {

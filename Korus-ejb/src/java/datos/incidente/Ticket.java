@@ -9,6 +9,7 @@ import java.io.Serializable;
 import java.util.Collection;
 import java.util.Date;
 import javax.persistence.Basic;
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -114,7 +115,7 @@ import org.json.JSONObject;
     @OneToMany(mappedBy = "ticketticketId")
     private Collection<TicketEstado> ticketEstadoCollection;
 
-    @OneToMany(mappedBy = "ticketid")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ticketid")
     private Collection<TicketActividad> ticketActividadCollection;
 
     @JoinColumn(name = "estado_estadoId", referencedColumnName = "estadoId")

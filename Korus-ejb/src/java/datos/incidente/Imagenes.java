@@ -31,8 +31,6 @@ import org.json.JSONObject;
  */
 @Entity
 @Table(name = "imagenes")
-@NamedQueries({
-    @NamedQuery(name = "Imagenes.findAll", query = "SELECT i FROM Imagenes i")})
 public class Imagenes implements Serializable {
 
     private static final long serialVersionUID = 1L;

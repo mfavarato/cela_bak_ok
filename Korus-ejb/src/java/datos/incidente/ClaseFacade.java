@@ -6,10 +6,14 @@
 package datos.incidente;
 
 import java.util.List;
+import javax.annotation.Resource;
+import javax.ejb.SessionContext;
 import javax.ejb.Stateless;
+import javax.inject.Inject;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
+import javax.servlet.http.HttpSession;
 
 /**
  *
@@ -18,26 +22,37 @@ import javax.persistence.Query;
 @Stateless
 public class ClaseFacade extends AbstractFacade<Clase> implements ClaseFacadeLocal {
 
+    @Resource
+    private SessionContext sessionContext;
+    
+    @Inject
+    private HttpSession httpSession;   
+
     @PersistenceContext(unitName = "cela-ejbPU")
-    private EntityManager em;
+    private EntityManager em1;
+    @PersistenceContext(unitName = "puma-ejbPU")
+    private EntityManager em2;
 
     @Override
     protected EntityManager getEntityManager() {
-        return em;
-    }
-    
+        if (httpSession.getAttribute("pu").equals("cela-ejbPU")) {
+            return em1;
+        } else {
+            return em2;
+        }    
+    }    
 // reeempazar em por getEntityManager() */
     public ClaseFacade() {
         super(Clase.class);
     }
     public List<Clase> findByCategoriaId(int categoriaId) {
-      Query q = em.createQuery("select c from Clase as c "+
+      Query q = getEntityManager().createQuery("select c from Clase as c "+
               " where c.categoriaID.categoriaId=:id1 ");
       q.setParameter("id1", categoriaId);
       return q.getResultList();
     }    
     public List<Clase> findAll() {
-      Query q = em.createQuery("select o from Clase o ORDER BY o.descripcion");
+      Query q = getEntityManager().createQuery("select o from Clase o ORDER BY o.descripcion");
       return q.getResultList();
     }    
 }

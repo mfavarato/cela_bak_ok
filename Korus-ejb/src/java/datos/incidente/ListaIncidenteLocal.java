@@ -24,4 +24,5 @@ public interface ListaIncidenteLocal {
     public List<Object[]> listaDiagnosticados();
     public List<Object[]> listaAtendidos();
     public List<Object[]> exportarXLS() ; 
+    public List<Object[]> exportarMaterialXLS() ; 
 }

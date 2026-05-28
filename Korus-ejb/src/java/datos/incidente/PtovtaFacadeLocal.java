@@ -28,7 +28,7 @@ public interface PtovtaFacadeLocal {
     List<Ptovta> findAll();
 
     public List<Ticket> findTodos() ;
-    public List<Ptovta> findcentroRooms(int centroId) ;
+    public List<Ptovta> findcentroRooms(Integer centroId) ;
     public List<Ptovta> findcentroRoomFloors(int centroId, int roomId) ;
     public List<Usuario> findContactos(Integer centro, Integer room, Integer floor) ;
     public List<Ptovta> findBreve() ;
@@ -36,4 +36,5 @@ public interface PtovtaFacadeLocal {
     public Ptovta findById(Integer ptovtaId) ;
     public Integer findIdByCorta(String corta) ;
     public Ptovta findPoS(Integer centroId, Integer roomId, Integer floorId) ;
+    public List<Ptovta> findByFiltro(String sw, int centroId, int roomId, int floorId) ;
 }

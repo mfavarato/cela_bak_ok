@@ -6,10 +6,14 @@
 
 package datos.existencias;
 
+import javax.annotation.Resource;
+import javax.ejb.SessionContext;
 import javax.ejb.Stateless;
+import javax.inject.Inject;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
+import javax.servlet.http.HttpSession;
 
 /**
  *
@@ -18,21 +22,32 @@ import javax.persistence.Query;
 @Stateless
 public class T_TIPPROFacade extends AbstractFacade<T_TIPPRO> implements T_TIPPROFacadeLocal {
     
+    @Resource
+    private SessionContext sessionContext;
     
-    @PersistenceContext(unitName = "cela-ejbPU") EntityManager em;
-        
+    @Inject
+    private HttpSession httpSession;   
+
+    @PersistenceContext(unitName = "cela-ejbPU")
+    private EntityManager em1;
+    @PersistenceContext(unitName = "puma-ejbPU")
+    private EntityManager em2;
+
     @Override
     protected EntityManager getEntityManager() {
-        return em;
-    }        
-// reeempazar em por getEntityManager()
+        if (httpSession.getAttribute("pu").equals("cela-ejbPU")) {
+            return em1;
+        } else {
+            return em2;
+        }    
+    }    
     public T_TIPPROFacade() {
         super(T_TIPPRO.class);
     }
     public String auto_cod()  {
         Integer cod;
         String query = "select MAX(o.tipPro) from T_TIPPRO as o "; 
-        Query q = em.createQuery(query);
+        Query q = getEntityManager().createQuery(query);
         //cod =Integer.parseInt(q.getSingleResult().toString()) + 1;      
         //cod =(Integer) q.getSingleResult();
         if (q.getResultList().get(0) != null ) {

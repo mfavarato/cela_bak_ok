@@ -5,54 +5,69 @@
 package datos.seguridad;
 
 import java.util.List;
+import javax.annotation.Resource;
+import javax.ejb.SessionContext;
 import javax.ejb.Stateless;
+import javax.inject.Inject;
 import javax.persistence.EntityManager;
 import javax.persistence.NoResultException;
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
+import javax.servlet.http.HttpSession;
 /**
  *
  * @author Administrador
  */
 @Stateless
 public class OpcionFacade extends AbstractFacade<Opcion> implements OpcionFacadeLocal {
+    @Resource
+    private SessionContext sessionContext;
+    
+    @Inject
+    private HttpSession httpSession;   
+
     @PersistenceContext(unitName = "cela-ejbPU")
-    private EntityManager em;
+    private EntityManager em1;
+    @PersistenceContext(unitName = "puma-ejbPU")
+    private EntityManager em2;
 
     @Override
     protected EntityManager getEntityManager() {
-        return em;
+        if (httpSession.getAttribute("pu").equals("cela-ejbPU")) {
+            return em1;
+        } else {
+            return em2;
+        }    
     }
-
     public OpcionFacade() {
         super(Opcion.class);
     }
     public List<Opcion> findAll() {
-      Query q = em.createQuery("select o from Opcion as o order by o.modulo.moduloId ");
+      Query q = getEntityManager().createQuery("select o from Opcion as o order by o.modulo.moduloId ");
       return q.getResultList();
     }
     
     public List<Opcion> findByModuloId(Modulo modulo) {
-      Query q = em.createQuery("select o from Opcion as o "+
+      Query q = getEntityManager().createQuery("select o from Opcion as o "+
               " where o.modulo=:id1 and (o.itemId = 0 or o.itemId IS NULL) order by o.secuencia");
       q.setParameter("id1", modulo);
       return q.getResultList();
     }
     
     public List<Opcion> findByStrModuloId(String ModuloId) {
-      Query q = em.createQuery("select o from Opcion as o "+
+      Query q = getEntityManager().createQuery("select o from Opcion as o "+
               " where o.modulo.moduloId =:id1  order by o.secuencia");
       q.setParameter("id1", Integer.parseInt(ModuloId));
       return q.getResultList();
     }
     public List<Opcion> findByItemId(Opcion opcion) {
-      Query q = em.createQuery("select o from Opcion as o "+
+      Query q = getEntityManager().createQuery("select o from Opcion as o "+
               " where o.itemId=:id1 order by o.secuencia");
       q.setParameter("id1", opcion.getOpcionId());
       return q.getResultList();
     }
     public Opcion findByModuloIdOpcionId(Integer ModuloId,Integer OpcionId) {
-        Query q = em.createQuery("select o from Opcion as o "+
+        Query q = getEntityManager().createQuery("select o from Opcion as o "+
                 " where o.moduloId=:id1 and o.opcionId=:id2 ");
         q.setParameter("id1", ModuloId);
         q.setParameter("id2", OpcionId);
@@ -67,7 +82,7 @@ public class OpcionFacade extends AbstractFacade<Opcion> implements OpcionFacade
     public String findByOpcionId(Integer itemId) {
       try{
   
-      Query q = em.createQuery("select o.descripcion from Opcion as o "+
+      Query q = getEntityManager().createQuery("select o.descripcion from Opcion as o "+
               " where o.opcionId=:id1 ");
         q.setParameter("id1", itemId);
         String opcion = q.getSingleResult().toString();
@@ -77,7 +92,7 @@ public class OpcionFacade extends AbstractFacade<Opcion> implements OpcionFacade
         }
       } 
    public byte[] getImageByOpcionId(Integer opcionId) {
-       Query q = em.createQuery("select o.imagen from Opcion as o "+
+       Query q = getEntityManager().createQuery("select o.imagen from Opcion as o "+
                 " where o.opcionId=:id  ");
         q.setParameter("id", opcionId);
         if(q.getResultList()!=null && q.getResultList()!=null && q.getResultList().size()>0 ){

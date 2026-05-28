@@ -6,51 +6,42 @@
 
 package datos.existencias;
 
-import java.util.List;
+import javax.annotation.Resource;
+import javax.ejb.SessionContext;
 import javax.ejb.Stateless;
+import javax.inject.Inject;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
+import javax.servlet.http.HttpSession;
 
 /**
  *
  * @author Administrador
  */
 @Stateless
-public class T_MAEALMFacade  implements T_MAEALMFacadeLocal {
+public class T_MAEALMFacade  extends AbstractFacade<T_MAEALM>  implements T_MAEALMFacadeLocal {
     
-    @PersistenceContext(unitName = "cela-ejbPU")   EntityManager em1;
-    @PersistenceContext(unitName = "cela-ejbPU")    EntityManager em2;
+    @Resource
+    private SessionContext sessionContext;
+    
+    @Inject
+    private HttpSession httpSession;   
 
-    protected EntityManager getEntityManager(String cia) {        
-        switch (cia) {
-        case "korus":
+    @PersistenceContext(unitName = "cela-ejbPU")
+    private EntityManager em1;
+    @PersistenceContext(unitName = "puma-ejbPU")
+    private EntityManager em2;
+
+    @Override
+    protected EntityManager getEntityManager() {
+        if (httpSession.getAttribute("pu").equals("cela-ejbPU")) {
             return em1;
-        case "cela":
+        } else {
             return em2;
-        default:
-            return em2;
-        }        
-    }        
-
-    public void create(String cia, T_MAEALM t_MAEALM) {
-        getEntityManager(cia).persist(t_MAEALM);
+        }    
     }
-
-    public void edit(String cia, T_MAEALM t_MAEALM) {
-        getEntityManager(cia).merge(t_MAEALM);
+    public T_MAEALMFacade() {
+        super(T_MAEALM.class);
     }
-
-    public void remove(String cia, T_MAEALM t_MAEALM) {
-        getEntityManager(cia).remove(getEntityManager(cia).merge(t_MAEALM));
-    }
-
-    public T_MAEALM find(String cia, Object id) {
-        return getEntityManager(cia).find(T_MAEALM.class, id);
-    }
-
-    public List<T_MAEALM> findAll(String cia) {
-        javax.persistence.criteria.CriteriaQuery cq = getEntityManager(cia).getCriteriaBuilder().createQuery();
-        cq.select(cq.from(T_MAEALM.class));
-        return getEntityManager(cia).createQuery(cq).getResultList();
-    }
+    
 }

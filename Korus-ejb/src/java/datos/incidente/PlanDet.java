@@ -20,7 +20,7 @@ import javax.persistence.Table;
  * @author user
  */
 @Entity
-@Table(name = "plan_det", catalog = "cela", schema = "")
+@Table(name = "plan_det")
 @NamedQueries({
     @NamedQuery(name = "PlanDet.findAll", query = "SELECT p FROM PlanDet p")})
 public class PlanDet implements Serializable {
