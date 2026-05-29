@@ -74,6 +74,7 @@ public class Usuario {
     private Integer userid;
     private Integer cia;
     private String user;
+    private String usuarioRol;
 
     public Usuario() {
     }
@@ -290,7 +291,6 @@ public class Usuario {
         }
         return existe;
     }
-
     public int getAccesoModulo() {
         int existe = 0;
         List<Usuariorol> usuariosRoles = usuarioRolFacadeLocal.findByUsuarioId(UsuarioId);
@@ -362,6 +362,18 @@ public class Usuario {
         }
         return user;
     }    
+
+    public String getUsuarioRol(int usuarioId) {
+        List<Usuariorol> usuariosRoles = usuarioRolFacadeLocal.findByUsuarioId(usuarioId);
+        if (usuariosRoles != null && usuariosRoles.size() > 0) {
+            Usuariorol usuarioRol = (Usuariorol) usuariosRoles.get(0);
+            try {
+                return rolFacadeLocal.find(usuarioRol.getUsuariorolPK().getRolId()).getDescripcion();
+            } catch (Exception e) {
+            }
+        }
+        return "";
+    }
 
     public String[] getEmpresas() {
         return empresas;

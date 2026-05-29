@@ -18,6 +18,7 @@
 <jsp:useBean id="ticket"  scope="request" class= "ticket.action.TicketAction" />
 <jsp:useBean id="mensaje"  scope="request" class= "java.lang.String" />
 <jsp:useBean id="titulo"  scope="request" class= "fw1war.seguridad.Titulo" />
+<% titulo.cargaTitulo(request, response, session);%>
 <% ticket.cargaLista(request, response, session);%>
     <html>
     <head>
@@ -32,7 +33,7 @@
         </style>
     </head>
     
-    <center><h2>Atencion de Incidencias</h2>
+        <center><h2>${titulo.titulo}</center>
         <center><font color=red><strong><c:out value="${mensaje}"/></strong></font>
         <!-- pager
         <center><input type="button" id="btn_nuevo"  name="btn_nuevo" value="NUEVO"  onclick='nuevo()' style="color: blue;" >
@@ -55,24 +56,29 @@
               <option value="all">Todo</option>
             </select>
              <button type="button" class="reset">Reset</button> <!-- targeted by the "filter_reset" option -->
-            <select>
-                <option value="" disabled selected hidden>Leyenda</option>         
+<%-- 
+            <input class="search" type="search" data-column="all"> (Match any column)<br>
+--%> 
+            <select id="filtro" class="search" data-column="8">
                 <option class="verde">Diagnosticado</option>
                 <option class="azul">Atendido</option>
             </select>
+
           </form>
         </div>
+        <div class="wrapper loading">
         <table id="my-table-sorter" class="tablesorter" border=0 cellspacing="1" style="width: 100%; font-size:24px;" > 
             <thead> 
                 <tr  class='tabla_simple_cabecera' >
-                    <th  class="filter-select" align="center" width="25%"  >${alias.getCodespe('place')}</th>
-                    <th  class="filter-select" align="center" width="5%"  >${alias.getCodespe('room')}</th>
-                    <th  class="filter-select" align="center" width="10%"  >${alias.getCodespe('floor')}</th>
-                    <th  data-sorter="shortDate" data-date-format="ddmmyyyy" align="center" width="8%"  >Fecha</th>
-                    <th align="center" width="6%"  >Ticket</th>
-                    <th class="filter-select" align="center" width="18%" >${alias.getCodespe('categoria')}</th>
-                    <th align="center" width="34%" >Descripción</th>
-                    <th align="center" width="5%" >User</th>
+                    <th class="filter-select" align="center" width="15%"  >${alias.getCodespe('place')}</th>
+                    <th class="filter-select" align="center" width="10%"  >${alias.getCodespe('room')}</th>
+                    <th class="filter-select" align="center" width="15%"  >${alias.getCodespe('floor')}</th>
+                    <th data-sorter="shortDate" data-date-format="ddmmyyyy" align="center" width="5%"  >Registro</th>
+                    <th align="center" width="5%"  >Ticket</th>
+                    <th align="center" width="15%" >Incidencia</th>
+                    <th align="center" width="20%" >Actividad</th>
+                    <th align="center" width="15%" >Observacion</th>
+                    <th>filtro</th>
               </tr>
             </thead> 
             <tbody> 
@@ -85,7 +91,8 @@
                     <td ><a href='editaImagenDespues.jsp?titulo=<c:out value="${titulo.titulo}"/>&cod=<c:out value="${row[4]}" />&tipo=2' > ${row[4]}  </td>
                     <td style="${row[10]!=0?'color:#0066FF':'color:#009900'}" ><c:out value="${row[5]}"/></td> 
                     <td ><c:out value="${row[7]}"/></td> 
-                    <td ><c:out value="${row[8]}"/></td> 
+                    <td ><c:out value="${row[6]}"/></td> 
+                    <td ><c:out value="${row[10]!=0?'Atendido':'Diagnosticado'}" /></td> 
                 </tr>           
             </c:forEach>
             </tbody> 
@@ -108,60 +115,75 @@
           </form>
         </div>
 <script type="text/javascript">
-        function autorizados(){
-                   location.replace('listaFinalizar.jsp?pod=1' );
-        }
-        function finalizados(){
-                   location.replace('listaFinalizar.jsp?pod=2' );
-        }
-        function nuevo(){
-            location.replace('editaIncidenteFinalizar.jsp?usuarioID=<c:out value="${param.usuarioID}" />' );
-        }
-        function cancelar(){
-               location.replace('<c:out value="${pageContext.request.contextPath}" />/turn.jsp');
-        }
-        function cancelar(){
-               location.replace('<c:out value="${pageContext.request.contextPath}" />/turn.jsp');
-        }
-        function generate_excel(tableid) {
-          var table= document.getElementById(tableid);
-          var html = table.outerHTML;
-          window.open('data:application/vnd.ms-excel;base64,' + base64_encode(html));
-        }
+    $(document).ready(function() {
+        $('td:nth-child(9),th:nth-child(9)').hide(); // oculta columna de filto
+    });        
+    // make demo search buttons work
+    $('#filtro').on('change', function() {
+        var $this = $(this),
+          totalColumns = $table[0].config.columns,
+          col = $this.data('column'), // zero-based index or "all"
+          filter = [];
 
-        function base64_encode (data) {
-          var b64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
-          var o1, o2, o3, h1, h2, h3, h4, bits, i = 0,
-            ac = 0,
-            enc = "",
-            tmp_arr = [];
+        // text to add to filter
+        filter[ col === 'all' ? totalColumns : col ] = $this.text();
+        $table.trigger('search', [ filter ]);
+        return false;
+    });
 
-          if (!data) {
-            return data;
-          }
+    function autorizados(){
+               location.replace('listaFinalizar.jsp?pod=1' );
+    }
+    function finalizados(){
+               location.replace('listaFinalizar.jsp?pod=2' );
+    }
+    function nuevo(){
+        location.replace('editaIncidenteFinalizar.jsp?usuarioID=<c:out value="${param.usuarioID}" />' );
+    }
+    function cancelar(){
+           location.replace('<c:out value="${pageContext.request.contextPath}" />/turn.jsp');
+    }
+    function cancelar(){
+           location.replace('<c:out value="${pageContext.request.contextPath}" />/turn.jsp');
+    }
+    function generate_excel(tableid) {
+      var table= document.getElementById(tableid);
+      var html = table.outerHTML;
+      window.open('data:application/vnd.ms-excel;base64,' + base64_encode(html));
+    }
 
-          do { // pack three octets into four hexets
-            o1 = data.charCodeAt(i++);
-            o2 = data.charCodeAt(i++);
-            o3 = data.charCodeAt(i++);
+    function base64_encode (data) {
+      var b64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
+      var o1, o2, o3, h1, h2, h3, h4, bits, i = 0,
+        ac = 0,
+        enc = "",
+        tmp_arr = [];
 
-            bits = o1 << 16 | o2 << 8 | o3;
+      if (!data) {
+        return data;
+      }
 
-            h1 = bits >> 18 & 0x3f;
-            h2 = bits >> 12 & 0x3f;
-            h3 = bits >> 6 & 0x3f;
-            h4 = bits & 0x3f;
+      do { // pack three octets into four hexets
+        o1 = data.charCodeAt(i++);
+        o2 = data.charCodeAt(i++);
+        o3 = data.charCodeAt(i++);
 
-            // use hexets to index into b64, and append result to encoded string
-            tmp_arr[ac++] = b64.charAt(h1) + b64.charAt(h2) + b64.charAt(h3) + b64.charAt(h4);
-          } while (i < data.length);
+        bits = o1 << 16 | o2 << 8 | o3;
 
-          enc = tmp_arr.join('');
+        h1 = bits >> 18 & 0x3f;
+        h2 = bits >> 12 & 0x3f;
+        h3 = bits >> 6 & 0x3f;
+        h4 = bits & 0x3f;
 
-          var r = data.length % 3;
+        // use hexets to index into b64, and append result to encoded string
+        tmp_arr[ac++] = b64.charAt(h1) + b64.charAt(h2) + b64.charAt(h3) + b64.charAt(h4);
+      } while (i < data.length);
 
-          return (r ? enc.slice(0, r - 3) : enc) + '==='.slice(r || 3);
-        }        
-        
+      enc = tmp_arr.join('');
+
+      var r = data.length % 3;
+
+      return (r ? enc.slice(0, r - 3) : enc) + '==='.slice(r || 3);
+    }                
     </script>
 </html>

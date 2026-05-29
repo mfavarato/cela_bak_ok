@@ -20,6 +20,8 @@
 <jsp:useBean id="ticket"  scope="request" class= "ticket.action.TicketAction" />
 <jsp:useBean id="mensaje"  scope="request" class= "java.lang.String" />
 <jsp:useBean id="alias"  scope="request" class= "fw1war.general.TabDet" />
+<jsp:useBean id="titulo"  scope="request" class= "fw1war.seguridad.Titulo" />
+<% titulo.cargaTitulo(request, response, session);%>
 <% ticket.cargaLista(request, response, session);%>
 
     <html>
@@ -35,7 +37,7 @@
         </style>
     </head>
 
-    <center><h2>${ticket.titulo}</h2></center>
+        <center><h2>${titulo.titulo}</center>
         <center><font color=red><strong><c:out value="${mensaje}"/></strong></font>
         <center><input type="button" id="btn_nuevo"  name="btn_nuevo" value="NUEVO"  onclick='nuevo()' style="color: blue;" >
         &nbsp;&nbsp;<input type="button" id="btn_cancelar"  name="btn_cancelar" value="SALIR" onclick='cancelar()' style="color: red;">
@@ -55,46 +57,49 @@
               <option value="100">100</option>
               <option value="all">Todo</option>
             </select>
-             <button type="button" class="reset">Reset</button> <!-- targeted by the "filter_reset" option -->
-            <select>
-                <option value="" disabled selected hidden>Leyenda</option>         
-                <option class="negro">Registrado</option>
+            <button type="button" class="reset">Reset</button> <!-- targeted by the "filter_reset" option -->
+<%-- 
+            <input class="search" type="search" data-column="all"> (Match any column)<br>
+--%> 
+            <select id="filtro" class="search" data-column="7">
+                <option class="negro">Reportado</option>
                 <option class="verde">Diagnosticado</option>
                 <option class="azul">Atendido</option>
             </select>
-   
+
           </form>
         </div>
+        <div class="wrapper loading">
         <table id="my-table-sorter" class="tablesorter" border=0 cellspacing="1" style="width: 100%; font-size:24px;" > 
             <thead> 
                 <tr  class='tabla_simple_cabecera' >
-                    <th  class="filter-select" align="center" width="10%"  >${alias.getCodespe('place')}</th>
-                    <th  class="filter-select" align="center" width="5%"  >${alias.getCodespe('room')}</th>
-                    <th  class="filter-select" align="center" width="10%"  >${alias.getCodespe('floor')}</th>
-                    <th  data-sorter="shortDate" data-date-format="ddmmyyyy" align="center" width="8%"  >Fecha</th>
-                    <th align="center" width="6%"  >Ticket</th>
-                    <th class="filter-select" align="center" width="12%" >${alias.getCodespe('categoria')}</th>
-                    <th class="filter-select" align="center" width="12%" >${alias.getCodespe('incidencia')}</th>
-                    <th align="center" width="5%" >User</th>
-                    <th align="center" width="5%" >Prioridad</th>
+                    <th  class="filter-select" align="center" width="20%"  >${alias.getCodespe('place')}</th>
+                    <th  class="filter-select" align="center" width="10%"  >${alias.getCodespe('room')}</th>
+                    <th  class="filter-select" align="center" width="15%"  >${alias.getCodespe('floor')}</th>
+                    <th  data-sorter="shortDate" data-date-format="ddmmyyyy" align="center" width="10%"  >Registro</th>
+                    <th align="center" width="5%"  >Ticket</th>
+                    <th align="center" width="20%" >Incidencia</th>
+                    <th align="center" width="20%" >Observacion</th>
+                    <th>filtro</th>
+
               </tr>
             </thead> 
             <tbody>
             <c:forEach var="row" items="${ticket.lista}">
-                <tr>
+                <tr class=${fn:length(ticket.getActividades(row[4]))>0?(row[7]==null ? 'diagnosticado':'atendido'):'reportado'}>
                     <td ><c:out value="${row[0]}"/></td> 
                     <td ><c:out value="${row[1]}"/></td> 
                     <td ><c:out value="${row[2]}"/></td> 
                     <td><fmt:formatDate type = "date"  pattern="dd-MM-yyyy"  value="${row[3]}" /></td>
                     <td ><a href='editaIncidente.jsp?titulo=<c:out value="${ticket.titulo}"/>&cod=<c:out value="${row[4]}" />' > ${row[4]}  </td>
-                    <td ><c:out value="${row[5]}"/></td> 
-                    <td style="${fn:length(ticket.getActividades(row[4]))>0?(row[10]==null ? 'color:#009900':'color:#0066FF'):''}" ><c:out value="${row[6]}"/></td> 
-                    <td ><c:out value="${row[8]}"/></td> 
-                    <td ><c:out value="${row[11]}"/></td> 
+                    <td style="${fn:length(ticket.getActividades(row[4]))>0?(row[7]==null ? 'color:#009900':'color:#0066FF'):''}" ><c:out value="${row[5]}"/></td> 
+                    <td ><c:out value="${row[6]}"/></td> 
+                    <td ><c:out value="${fn:length(ticket.getActividades(row[4]))>0?(row[7]==null ? 'Diagnosticado':'Atendido'):'Reportado'}"/></td> 
                 </tr>           
             </c:forEach>
            </tbody> 
         </table>              
+        </div>
         <!-- pager -->
         <div id="pager" class="pager">
           <form>
@@ -113,7 +118,23 @@
           </form>
         </div>
     <script type="text/javascript">
-        function nuevo(){
+    $(document).ready(function() {
+        $('td:nth-child(8),th:nth-child(8)').hide(); // oculta columna de filto x color
+    });        
+    // make demo search buttons work
+    $('#filtro').on('change', function() {
+        var $this = $(this),
+          totalColumns = $table[0].config.columns,
+          col = $this.data('column'), // zero-based index or "all"
+          filter = [];
+
+        // text to add to filter
+        filter[ col === 'all' ? totalColumns : col ] = $this.text();
+        $table.trigger('search', [ filter ]);
+        return false;
+    });
+
+    function nuevo(){
             location.replace('editaIncidente.jsp?titulo=<c:out value="${ticket.titulo}"/>' );
         }
         function cancelar(){

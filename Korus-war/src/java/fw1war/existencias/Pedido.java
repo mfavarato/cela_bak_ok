@@ -70,7 +70,7 @@ public class Pedido {
     private List<T_PEDDET> t_peddets;
     private List<T_PEDFAC> t_pedfacs;
     private T_MAEPRO t_maepro;
-    private Integer numped; 
+    private Integer numped, tipservId; 
     private int tipo;
     private Number total_ped; 
     private String cod;
@@ -84,7 +84,6 @@ public class Pedido {
             t_pedcab = t_pedcabFacadeLocal.find(numped);
             cod = request.getParameter("cod");
             modo = "Editar";
-
         } catch (Exception ex) {
             request.setAttribute("mensaje", "No es posible modificar el registro" );
         }
@@ -241,7 +240,8 @@ public class Pedido {
                     for (TicketActividad actividad : actividades) { // actividades x centro y room
                         materiales=tipservmaterialFacadeLocal.findByTipoId(actividad.getTipServId().getTipServId());
                         for (TipservMaterial material : materiales) { // materiales x actividad
-                            String codigo = material.getTipservMaterialPK().getCodprod();
+                            tipservId = material.getTipservMaterialPK().getTipservId();
+                            String codigo    = material.getTipservMaterialPK().getCodprod();
                             Float cantidad = actividad.getCanped();
                             map.compute(codigo, (key, value) -> value == null ? cantidad : value + cantidad);
                             actividad.setPedido(t_pedcab.getNumped()); // atendido
@@ -265,10 +265,10 @@ public class Pedido {
                 t_peddet.setNumped(new T_PEDCAB(numped));
                 t_peddet.setPrecio(precio);
                 t_peddetFacadeLocal.create(t_peddet);
-            }                
+            }        
             response.sendRedirect("editaPedido.jsp?numped="+numped);
         } catch (Exception ex) {
-            request.setAttribute("mensaje", "No es posible borrar el registro" );
+            request.setAttribute("mensaje", "El ACTIVIDAD no tiene MATERIALES. "+ tipservId);
         }        
     }
     public void procesaBorraMat(HttpServletRequest request, HttpServletResponse response, HttpSession session) {

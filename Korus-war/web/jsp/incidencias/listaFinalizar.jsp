@@ -17,6 +17,8 @@
 <jsp:useBean id="ticket"  scope="request" class= "ticket.action.TicketAction" />
 <jsp:useBean id="mensaje"  scope="request" class= "java.lang.String" />
 <jsp:useBean id="alias"  scope="request" class= "fw1war.general.TabDet" />
+<jsp:useBean id="titulo"  scope="request" class= "fw1war.seguridad.Titulo" />
+<% titulo.cargaTitulo(request, response, session);%>
 <% ticket.cargaLista(request, response, session);%>
     <html>
     <head>
@@ -25,7 +27,7 @@
         <%@ include file="/WEB-INF/jspf/css.jspf" %>
     </head>
     
-    <center><h2>${ticket.titulo}</h2></center>
+        <center><h2>${titulo.titulo}</center>
         <center><font color=red><strong><c:out value="${mensaje}"/></strong></font>
         &nbsp;&nbsp;<input type="button" id="btn_cancelar"  name="btn_cancelar" value="SALIR" onclick='cancelar()' style="color: red;">
         &nbsp;&nbsp;<input type="button" id="btn_excel"  name="btn_excel" value="EXCEL" onclick='generate_excel("my-table-sorter")'  style="color: green;" >
@@ -47,17 +49,18 @@
              <button type="button" class="reset">Reset</button> <!-- targeted by the "filter_reset" option -->
           </form>
         </div>
+        <div class="wrapper loading">
         <table id="my-table-sorter" class="tablesorter" border=0 cellspacing="1" style="width: 100%; font-size:24px;" > 
             <thead> 
                 <tr  class='tabla_simple_cabecera' >
-                    <th  class="filter-select" align="center" width="15%"  >${alias.getCodespe('place')}</th>
+                    <th  class="filter-select" align="center" width="10%"  >${alias.getCodespe('place')}</th>
                     <th  class="filter-select" align="center" width="5%"  >${alias.getCodespe('room')}</th>
                     <th  class="filter-select" align="center" width="10%"  >${alias.getCodespe('floor')}</th>
-                    <th  data-sorter="shortDate" data-date-format="ddmmyyyy" align="center" width="8%"  >Fecha</th>
-                    <th align="center" width="6%"  >Ticket</th>
-                    <th class="filter-select" align="center" width="15%" >${alias.getCodespe('categoria')}</th>
-                    <th class="filter-select" align="center" width="15%" >${alias.getCodespe('incidencia')}</th>
-                    <th align="center" width="5%" >User</th>
+                    <th  data-sorter="shortDate" data-date-format="ddmmyyyy" align="center" width="5%"  >Registro</th>
+                    <th align="center" width="5%"  >Ticket</th>
+                    <th class="filter-select" align="center" width="12%" >Incidencia</th>
+                    <th align="center" width="12%" >Observacion</th>
+                    <th align="center" width="12%" >Actividad</th>
               </tr>
             </thead> 
             <tbody>
@@ -68,13 +71,14 @@
                     <td ><c:out value="${row[2]}"/></td> 
                     <td><fmt:formatDate type = "date"  pattern="dd-MM-yyyy"  value="${row[3]}" /></td>
                     <td ><a href='editaFinalizar.jsp?titulo=<c:out value="${ticket.titulo}"/>&cod=<c:out value="${row[4]}" />' > ${row[4]}  </td>
-                    <td ><c:out value="${row[5]}"/></td> 
-                    <td style="color:#0066FF"><c:out value="${row[7]}"/></td> 
-                    <td ><c:out value="${row[9]}"/></td> 
+                    <td style="color:#0066FF"><c:out value="${row[5]}"/></td> 
+                    <td ><c:out value="${row[7]}"/></td> 
+                    <td ><c:out value="${row[6]}"/></td> 
                 </tr>           
             </c:forEach>
            </tbody> 
         </table>
+        </div>
         <!-- pager -->
         <div id="pager" class="pager">
           <form>

@@ -51,9 +51,6 @@ public class PtoVta {
     private datos.incidente.Ptovta  ptovta;
     private List<datos.incidente.Ptovta> ptovtas;
     //otros
-    List<datos.general.T_TABDET> host = tabdetFacadeLocal.findFilas("HOST");
-    //private String qr = "https://zxing.org/w/chart?cht=qr&chs=350x350&chld=L&choe=ISO-8859-1&chl=http%3A%2F%2F"+host.get(0).getFuncion()+"%3A8080%2FKorus-war%2Fjsp%2Fandroid%2FlistaTicket.jsp%3FptoVtaId%3D";
-    private String qr = "https://zxing.org/w/chart?cht=qr&chs=350x350&chld=L&choe=ISO-8859-1&chl=http%3A%2F%2F"+host.get(0).getFuncion()+"%3A8080%2FKorus-war%2Fjsp%2Fandroid%2FmenuAndroid.jsp%3FptoVtaId%3D";
     Formatter fmt = new Formatter();  
     
     String modo = null;
@@ -109,7 +106,6 @@ public class PtoVta {
             ptovta.setClaseId(request.getParameter("clase_pos"));
             ptovta.setContrato(request.getParameter("txt_contrato"));
             ptovta.setGarantia(request.getParameter("txt_garantia"));
-            //ptovta.setCodigoQR(qr);
             ptovta.setLatitud(Float.parseFloat(request.getParameter("txt_latitud")));
             ptovta.setLongitud(Float.parseFloat(request.getParameter("txt_longitud")));
             String[] items = request.getParameterValues("cmb_varios");
@@ -240,14 +236,6 @@ public class PtoVta {
         }
     }  
 
-    public String getQr() {
-    //    return qr;
-       return "";
-    }
-
-    public void setQr(String qr) {
-    //    this.qr = qr;
-    }
 
     public List<datos.incidente.Ptovta> getPtovtas() {
         List<datos.incidente.Ptovta> ptovtas = ptovtaFacadeLocal.findBreve();

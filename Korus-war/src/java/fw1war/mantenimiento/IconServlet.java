@@ -24,12 +24,14 @@ public class IconServlet extends HttpServlet {
             response.setContentType("image/jpeg");
             //int id = Integer.parseInt(request.getParameter("usuarioId"));
             byte[] bytes = opcionFacadeLocal.getImageByOpcionId(opcionId);
-            // writes the file to the client
-            ServletOutputStream o = response.getOutputStream();
-            int size = bytes.length;
-            o.write(bytes, 0, size);
-            o.flush();
-            o.close();
+            if (bytes != null) {
+                // writes the file to the client
+                ServletOutputStream o = response.getOutputStream();
+                int size = bytes.length;
+                o.write(bytes, 0, size);
+                o.flush();
+                o.close();                
+            }
         }  catch (Exception e) {
               e.printStackTrace();
           throw e;

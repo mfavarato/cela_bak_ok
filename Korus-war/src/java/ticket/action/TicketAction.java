@@ -156,9 +156,11 @@ public class TicketAction {
     private List<Object[]> anular;
     private List<Object[]> atender;
     private List<Object[]> atenderAndroid;
+    private List<TicketActividad> recepcionAndroid;
     private List<Object[]> diagnosticados ;   
     private List<Object[]> atendidos ;   
     private List<Object[]> exportaXLS ;   
+    private List<Object[]> exportaMaterialXLS ;   
     private List<TicketMaterial> pendCompra;
     private List<Estado> estados;
     private List paraComprar;
@@ -256,7 +258,8 @@ public class TicketAction {
             limite = Integer.parseInt(session.getAttribute("limite").toString());
             ptoVtaId= Integer.parseInt(request.getParameter("ptoVtaId"));            
             mensaje = request.getParameter("msg");
-            estado_empresa=session.getAttribute("estado").toString(); // 0=con flujo 1=sin flujo
+            //estado_empresa=session.getAttribute("estado").toString(); // 0=con flujo 1=sin flujo
+            estado_empresa="0";
         } catch (NumberFormatException ex) {
             request.setAttribute("mensaje", "ERROR cargaLista Android" );
         }
@@ -475,7 +478,9 @@ public class TicketAction {
             boolean sw1=false; 
             boolean sw2=true; 
             for (TicketActividad actividad : actividades) {
-                String check = request.getParameter(""+actividad.getTicketactividadId()+""); 
+                String check = request.getParameter(""+actividad.getTicketactividadId()+"");
+                actividad.setFecrecep(new Date());
+
                 if (check != null) {
                     actividad.setEstado("1"); // validado
                     actividad.setFecatn(sdf.parse(request.getParameter("dat_atencion")));
@@ -493,6 +498,69 @@ public class TicketAction {
             //response.sendRedirect(siguientePagina);
         } catch (Exception ex) {
             request.setAttribute("mensaje", "procesaEditarAndroid3 " + Utiles.getExceptionMessage(ex));
+        }
+    }  
+    public void procesaEditarRecepcion(HttpServletRequest request, HttpServletResponse response, HttpSession session) throws IOException {
+    // actividades REALIZADAS
+        try {
+            cod = request.getParameter("cod");  
+            //
+            List<TicketActividad> actividades= ticketactividadFacadeLocal.findActividadPendiente(Integer.parseInt(cod));
+            boolean sw1=false; 
+            boolean sw2=true; 
+            for (TicketActividad actividad : actividades) {
+                String check = request.getParameter(""+actividad.getTicketactividadId()+""); 
+                if (check != null) {
+                    actividad.setObservaciones(request.getParameter("T"+actividad.getTicketactividadId()+"")); 
+                    actividad.setFecrecep(new Date());
+                    sw1=true;
+                }else{
+                    actividad.setFecrecep(null);
+                    sw1=false;
+                }
+                ticketactividadFacadeLocal.edit(actividad);                    
+            }
+            List<TicketActividad> ticketactividads= ticketactividadFacadeLocal.listaRecepcionAndroid(ptoVtaId);
+            Iterator itr = ticketactividads.iterator();
+            while(itr.hasNext()){  
+                Object[] obj = (Object[])  itr.next();
+                if( !String.valueOf(obj[4]).equals(cod)  && String.valueOf(obj[11])== "null"  ) {
+                   itr.next();
+                   cod = String.valueOf(obj[4]);
+                   //break ;
+                    siguientePagina ="editaRecepcion.jsp?cod="+cod;
+                    response.sendRedirect(siguientePagina);
+                }
+            }
+            siguientePagina ="listaRecepcion.jsp?ptoVtaId="+ptoVtaId;
+            response.sendRedirect(siguientePagina);
+        } catch (Exception ex) {
+            request.setAttribute("mensaje", "procesaEditarRecepcion " + Utiles.getExceptionMessage(ex));
+        }
+    }  
+    public void procesaConfirmaRecepcion(HttpServletRequest request, HttpServletResponse response, HttpSession session) throws IOException {
+    // actividades REALIZADAS
+        try {
+            //Integer dni = Integer.parseInt(request.getParameter("dni"));  
+            ptoVtaId = (Integer)request.getSession().getAttribute("ptoVtaId");            
+            List<TicketActividad> ticketactividads= ticketactividadFacadeLocal.listaRecepcionAndroid(ptoVtaId);
+            Iterator itr = ticketactividads.iterator();
+            while(itr.hasNext()){  
+                Object[] obj = (Object[])  itr.next();
+                Integer cod = Integer.parseInt(String.valueOf(obj[4])); // ticketId
+                List<TicketActividad> actividades= ticketactividadFacadeLocal.findActividadPendiente(cod);
+                for (TicketActividad actividad : actividades) {
+                    if( String.valueOf(obj[11])!= "null"  ) { // recepcionado
+                        //actividad.setNumdoc(new Dni(dni));
+                        actividad.setEstado("2");
+                        ticketactividadFacadeLocal.edit(actividad);                    
+                    }
+                }
+            }
+            siguientePagina ="listaRecepcion.jsp?ptoVtaId="+ptoVtaId;
+            response.sendRedirect(siguientePagina);
+        } catch (Exception ex) {
+            request.setAttribute("mensaje", "procesaConfirmaRecepcion " + Utiles.getExceptionMessage(ex));
         }
     }  
     public void procesaEditar(HttpServletRequest request, HttpServletResponse response, HttpSession session) {
@@ -609,7 +677,7 @@ public class TicketAction {
                         ticket.setFecFin(parameters.get("dat_fin")== null?ticket.getFecprog():sdf.parse(parameters.get("dat_fin")));
                         ticket.setEstadoestadoId(new Estado(900)); // verificado
                         ticketFacadeLocal.edit(ticket);
-                        siguientePagina = "editaFinalizar.jsp?pos="+ptoVtaId+"&titulo="+titulo;
+                        siguientePagina = "listaFinalizar.jsp?titulo=Finalizacion de Incidencias&modulo=27";
                 }
                 response.sendRedirect(siguientePagina);
             }     
@@ -1382,19 +1450,24 @@ public class TicketAction {
          exportaXLS = ListaIncidenteLocal.exportarXLS();
         return exportaXLS;
     }
-
+    public List<Object[]> getExportaMaterialXLS() {
+         exportaMaterialXLS = ListaIncidenteLocal.exportarMaterialXLS();
+        return exportaMaterialXLS;
+    }
     public Date getMaxFecAtn(int ticketid) {
         maxFecAtn = ticketactividadFacadeLocal.maxFecAtn(ticketid);
         return maxFecAtn;
     }
-
     public List getParaComprar() {
         paraComprar = ticketactividadFacadeLocal.paraComprar();
         return paraComprar;
     }    
-
     public List<Estado> getEstados() {
         estados = estadoFacadeLocal.findAll();
         return estados;
+    }
+    public List<TicketActividad> getRecepcionAndroid() {
+        recepcionAndroid = ticketactividadFacadeLocal.listaRecepcionAndroid(ptoVtaId);        
+        return recepcionAndroid;    
     }
 }

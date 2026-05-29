@@ -45,7 +45,7 @@
         &nbsp;&nbsp;<input type="button" id="btn_cancelar"  name="btn_cancelar" value="SALIR" onclick='cancelar()' style="color: red;">
         &nbsp;&nbsp;<input type="button" id="btn_excel"  name="btn_excel" value="EXCEL" onclick='generate_excel("my-table-sorter")'  style="color: green;" >
         <!-- pager -->
-        <div id="pager" class="pager">
+        <div id="pager" class="pager wrapper loading">
           <form>
             <img src="<c:out value="${pageContext.request.contextPath}" />/js/tablesorter-master/addons/pager/icons/first.png" class="first"/>
             <img src="<c:out value="${pageContext.request.contextPath}" />/js/tablesorter-master/addons/pager/icons/prev.png" class="prev"/>
@@ -62,6 +62,7 @@
              <button type="button" class="reset">Reset</button> <!-- targeted by the "filter_reset" option -->
           </form>
         </div>
+        <div class="wrapper loading">
         <table id="my-table-sorter" class="tablesorter" border=0 cellspacing="2" style="font-size:24px;" > 
             <thead> 
                 <tr  class='tabla_simple_cabecera' >
@@ -73,7 +74,6 @@
                     <th  class="filter-select" align="center" width="8%"  >Contrato</th>
                     <th  class="filter-select" align="center" width="25%"  >Contacto</th>
                     <th width="5%">Editar</th>
-                    <th width="5%">QR</th>
                     <th width="5%">Borrar</th>                
               </tr>
             </thead> 
@@ -91,16 +91,13 @@
                         <a class="iconEdit" href='editaPtoVta.jsp?titulo=<c:out value="${titulo.titulo}"/>&cod=<c:out value="${row.ptoVtaId}"/>'  >
                     </td>
                     <td align="center">
-                         <a  href='<c:out value="${menu_item.url}"/>'  target='body' >
-                             <a class="iconQR" href='<c:out value="${ptovta.qr}"/><c:out value="${row.ptoVtaId}"/> ' >
-                    </td>
-                    <td align="center">
                         <a class="iconNull" href='listaPtoVta.jsp?titulo=<c:out value="${titulo.titulo}"/>&cod=<c:out value="${row.ptoVtaId}"/>' onClick="javascript:return confirm('¿Está seguro que desea borrar?');" >
                     </td>                
                 </tr>           
             </c:forEach>
             </tbody> 
         </table>              
+        </div>
     </body>
         <script type="text/javascript">
         function nuevo(){

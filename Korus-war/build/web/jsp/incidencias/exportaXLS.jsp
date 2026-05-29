@@ -122,9 +122,27 @@
         function generate_excel(tableid) {
           var table= document.getElementById(tableid);
           var html = table.outerHTML;
-          window.open('data:application/vnd.ms-excel;base64,' + base64_encode(html));
+        //  window.open('data:application/vnd.ms-excel;base64,' + base64_encode(html));
+        bytesBase64=base64_encode(html);
+        mimeType='application/vnd.ms-excel';
+        filename='incidentes.xls';
+        window.saveFile(bytesBase64,mimeType,filename);           
         }
-
+        ////
+        window.saveFile = function (bytesBase64, mimeType, fileName) {            
+        var fileUrl = "data:" + mimeType + ";base64," + bytesBase64;
+        fetch(fileUrl)
+            .then(response => response.blob())
+            .then(blob => {
+                var link = window.document.createElement("a");
+                link.href = window.URL.createObjectURL(blob, { type: mimeType });
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            });
+        }
+          
         function base64_encode (data) {
           var b64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
           var o1, o2, o3, h1, h2, h3, h4, bits, i = 0,

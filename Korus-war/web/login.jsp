@@ -63,14 +63,24 @@
     </style>
     </head>
     
-    <body id="" topmargin="100" bottommargin="0" leftmargin="350" rightmargin="3500" onload= "enCarga()" > 
+    <body  style="text-align:center;" id="" topmargin="100" bottommargin="0"  onload= "enCarga()" > 
         
-        <form id="" action="<%=request.getContextPath() + "/login.jsp"%>" method="post" >
-            <center>
+        <form id="" action="<%=request.getContextPath() + "/login.jsp?cia=param.cia"%>" method="post" >
+            <center><br><br><br><br><br>
                                 <div>
                                     <img src="./images/korus.jpg"  height="180" width="200">
                                 </div>
-      <th><br></th>
+        <th><br></th>
+            <div  valign="bottom" colspan="2" align="center">  <font color=red><strong>
+                    
+                        <select id="cmb_pu" name="cmb_pu">
+                            <option value="${param.cia == 'puma' ? 'puma-ejbPU' : 'cela-ejbPU'}">
+                                ${param.cia == 'puma' ? 'Puma' : 'Cosméticos Estee Lauder Perú'}
+                            </option>
+                        </select>                    
+            </strong></font></div>
+      
+      
                 <font  color="#573d5c" style="font-size:36px" > Task Manager
       <th><br></th>
                 <div id="login" >
@@ -91,10 +101,10 @@
                 
             </center>
         </form>
-<table width="100%">
+<table width="50%"  style="margin: 0 auto; ">
   <tr bgcolor="#07366C">
       <th><font  color="white" style="font-size:14px" >
-          Copyright © 2008, 2019, DivoNet and/or its affiliates. All rights reserved. </th>
+          Copyright © 2008, 2026, DivoNet and/or its affiliates. All rights reserved. </th>
   </tr>
 </table>
     </body>

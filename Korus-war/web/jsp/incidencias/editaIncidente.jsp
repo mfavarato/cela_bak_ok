@@ -61,10 +61,8 @@
         </style>        
     </head>
     <script src="<c:out value="${pageContext.request.contextPath}" />/js/image-compressor-master/dist/image-compressor.js"></script> 
-
-
     <body>
-    <center><h2>REGISTRO DE INCIDENCIA</h2>&nbsp;&nbsp;<c:out value="${ticket.modo}"/> 
+    <center><h2><c:out value="${ticket.titulo}"/></h2>&nbsp;&nbsp;<c:out value="${ticket.modo}"/> 
     <font  size="10" color=blue><strong><c:out value="${ticket.ticket.ticketId}"/></strong></font>
         <form id="formId"  method="post" onsubmit="return enviarFormulario();" enctype="multipart/form-data">
             <center>

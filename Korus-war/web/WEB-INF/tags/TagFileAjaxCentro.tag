@@ -20,6 +20,7 @@
             } 
         }); 
         document.getElementById(cmb_room).innerHTML = "";
+        document.getElementById(cmb_room).options[0]=new Option('--TODOS--', 0 , false, false);   
         for (i = 0; i < jsonContent.rooms.length; i++) {  
             document.getElementById(cmb_room).options[i+1]=new Option(jsonContent.rooms[i].descripcion, jsonContent.rooms[i].roomId , false, false);
         }

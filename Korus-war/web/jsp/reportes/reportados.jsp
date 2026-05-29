@@ -40,6 +40,8 @@
                         <td class='tabla_detalle_columna_izquierda' >
                         <label for="FromDate"> Hasta:</label>
                         <input type="date" id="hasta" name="hasta" />
+                        &nbsp;&nbsp;Contrato:&nbsp;&nbsp; <input type="checkbox" id="txt_contrato" name="txt_contrato" value="Si" checked />
+                        
                     <tr>
                         <td class='tabla_detalle_columna_izquierda' >Estado
                         <%-- Estado--%> 
@@ -50,40 +52,53 @@
                     <tr>
                         <td class='tabla_detalle_columna_izquierda' >${alias.getCodespe('place')}
                         <%-- Centro--%> 
-                        <td class='tabla_detalle_columna_izquierda' ><select  id="cmb_centro" name="cmb_centro"  >
-                          <option value="0"> Todos   </option>
+                        <td class='tabla_detalle_columna_izquierda' >
+                        <select  onclick="centro(this);"   id="cmb_centro" name="cmb_centro"  >
                           <c:forEach var="row" items="${ptovta.centros}">
-                              <option value="<c:out value="${row.centroId}"/>">
-                                   <c:out value="${row.descripcion}"/>
-                              </option>
+                            <option value="<c:out value="${row.centroId}"/>">
+                                 <c:out value="${row.descripcion}"/>
+                            </option>
                           </c:forEach> 
                         </select>      
+                        <generalFiles:TagFileAjaxCentro room="cmb_room" />                            
                     <tr>
                         <td class='tabla_detalle_columna_izquierda' >${alias.getCodespe('room')}
                         <%-- Room--%> 
-                        <td class='tabla_detalle_columna_izquierda' ><select  id="cmb_floor" name="cmb_room"  >
-                            <option value="0"> Todos  </option>
-                            <c:forEach var="row" items="${ptovta.rooms}">
-                                <option value="<c:out value="${row.roomId}"/>">
-                                     <c:out value="${row.descripcion}"/>
-                                </option>
-                            </c:forEach>                                
+                        <td class='tabla_detalle_columna_izquierda' >
+                        <option></option>
+                        <select  onclick="room(this);" id="cmb_room" name="cmb_room" >
+                            <option value="<c:out value="${roomId}"/>">
+                                <c:out value="${room}"/>
+                            </option>
                         </select>      
+                        <generalFiles:TagFileAjaxRoom centro="cmb_centro" floor="cmb_floor" />                            
                     <tr>
                         <td class='tabla_detalle_columna_izquierda' >${alias.getCodespe('floor')}
                         <%-- Floor--%> 
-                        <td class='tabla_detalle_columna_izquierda' ><select  id="cmb_floor" name="cmb_floor"  >
-                            <option value="0"> Todos  </option>
-                            <c:forEach var="row" items="${ptovta.floors}">
-                                <option value="<c:out value="${row.floorId}"/>">
-                                     <c:out value="${row.descripcion}"/>
+                        <td class='tabla_detalle_columna_izquierda' >
+                        <option></option>
+                        <select  onclick='punto(this);'  id="cmb_floor" name="cmb_floor"  >
+                            <option value="<c:out value="${floorId}"/>">
+                                <c:out value="${floor}"/>
+                            </option>
+                        </select>
+                        <generalFiles:TagFileAjaxFloor centro="cmb_centro" room="cmb_room" ptovta="cmb_ptovta"/>                            
+                    <tr>                         
+                        <td class='tabla_detalle_columna_izquierda' >Punto de Venta
+                        <%-- Pto de vta--%> 
+                        <td class='tabla_detalle_columna_izquierda' >
+                        <select  multiple id="cmb_ptovta" name="cmb_ptovta" >
+                            <c:forEach var="row" items="${ticket.ptovtas}">
+                                <option value="<c:out value="${row.ptoVtaId}"/>">
+                                    <c:out  value="${row.corta}"/>
                                 </option>
                             </c:forEach>                                
-                        </select>
+                    </select>
                     <tr>                        
                         <td  class='tabla_detalle_columna_izquierda' >Tipo de Incidencia                              
                         <%-- Categoria--%> 
-                        <td  class='tabla_detalle_columna_izquierda' > <select required onchange="categoria(this);"  id="cmb_categoria" name="cmb_categoria"  >
+                        <td  class='tabla_detalle_columna_izquierda' >
+                        <select required onchange="categoria(this);"  id="cmb_categoria" name="cmb_categoria"  >
                         <option value="0"> Todos  </option>
                         <c:forEach var="row" items="${ticket.categorias_reporte}">
                                 <option value="<c:out value="${row.categoriaId}"/>">
@@ -105,7 +120,20 @@
         </div>
     <script type="text/javascript">
         document.getElementById("hasta").valueAsDate = new Date()
+        $('#ptovta').keyup(function () {
+              var valthis = $(this).val().toLowerCase();
+              var num = 0;
+              $('select#cmb_ptovta>option').each(function () {
+                  var text = $(this).text().toLowerCase();
+                  if(text.indexOf(valthis) !== -1)  
+                      {$(this).show(); $(this).prop('selected',true);}
+                  else{$(this).hide();}
+                   });
+        });  
 
+        function ptovta(elemento){
+            alert("ok");
+        }
         function cancelar(){
                location.replace('<c:out value="${pageContext.request.contextPath}" />/turn.jsp');
         }

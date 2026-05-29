@@ -3,8 +3,14 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/E:/Cela_bak_ok/Korus-war/src/java/ticket/action/TicketAction.java</file>
-            <file>file:/E:/Cela_bak_ok/Korus-war/web/jsp/incidencias/editaFinalizar.jsp</file>
+            <file>file:/C:/Cela_bak_ok/Korus-war/src/java/fw1war/seguridad/Login.java</file>
+            <file>file:/C:/Cela_bak_ok/Korus-war/web/head.jsp</file>
+            <file>file:/C:/Cela_bak_ok/Korus-war/web/login.jsp</file>
+            <file>file:/C:/Cela_bak_ok/Korus-war/web/jsp/reportes/reportados.jsp</file>
+            <file>file:/C:/Cela_bak_ok/Korus-war/src/java/fw1war/mantenimiento/JasperPdfReportados.java</file>
+            <file>file:/C:/Cela_bak_ok/Korus-war/web/menu.jsp</file>
+            <file>file:/C:/Cela_bak_ok/Korus-war/web/jsp/existencias/editaProducto.jsp</file>
+            <file>file:/C:/Cela_bak_ok/Korus-war/src/java/fw1war/mantenimiento/JasperPdfPendientes.java</file>
         </group>
     </open-files>
 </project-private>

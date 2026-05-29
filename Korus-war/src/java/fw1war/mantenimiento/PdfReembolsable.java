@@ -61,17 +61,21 @@ public class PdfReembolsable extends HttpServlet {
       
     try
     {
-        String database = "cela";
+        String database;
+        database=ciaName;
+        
         ServletOutputStream servletOutputStream = response.getOutputStream();
         String myPath =  getServletContext().getRealPath("/WEB-INF/reembolsable.jasper");
+        String myPathXLS =  getServletContext().getRealPath("/WEB-INF/reembolsableXLS.jasper");
         byte[] bytes = null;
                 try
                 {
                     Connection conexion = null;
-                    Class.forName("com.mysql.jdbc.Driver");
+                    Class.forName("com.mysql.cj.jdbc.Driver");
                     List<datos.general.T_TABDET> host= tabdetFacadeLocal.findFilas("HOST");
                     //conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/korus","root","master");                    
-                    conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/"+database,"mfavarato","master");                    
+                    String url = "jdbc:mysql://"+host.get(0).getValor()+":3306/"+database+"?characterEncoding=latin1&useConfigs=maxPerformance";
+                    conexion = DriverManager.getConnection(url,"root","master");                    
                     //// parametros
                     desde = sdf.parse(request.getParameter("desde"));
                     hasta = sdf.parse(request.getParameter("hasta"));

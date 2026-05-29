@@ -5,5 +5,11 @@
     <jta-data-source>jdbc/cela</jta-data-source>
     <exclude-unlisted-classes>false</exclude-unlisted-classes>
     <validation-mode>NONE</validation-mode>
-  </persistence-unit>
+  </persistence-unit>  
+  <persistence-unit name="puma-ejbPU" transaction-type="JTA">
+    <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+    <jta-data-source>jdbc/puma</jta-data-source>
+    <exclude-unlisted-classes>false</exclude-unlisted-classes>
+    <validation-mode>NONE</validation-mode>
+  </persistence-unit>  
 </persistence>

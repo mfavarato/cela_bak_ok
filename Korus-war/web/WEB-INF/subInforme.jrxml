@@ -41,14 +41,14 @@ WHERE ticket_actividad.`ticketid`= $P{ticketId} AND ticket_actividad.`estado` =1
 	<detail>
 		<band height="43" splitType="Stretch">
 			<textField isStretchWithOverflow="true">
-				<reportElement x="3" y="2" width="278" height="21" uuid="ebc9fa3b-335d-41ee-b3d3-d8ac6dc3230c"/>
+				<reportElement isPrintRepeatedValues="false" x="3" y="2" width="278" height="21" uuid="ebc9fa3b-335d-41ee-b3d3-d8ac6dc3230c"/>
 				<textElement>
 					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{tipserv_descripcion}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="3" y="23" width="278" height="20" uuid="06e29ba1-adef-4552-920d-5f70855040d9"/>
+			<textField isBlankWhenNull="true">
+				<reportElement isPrintRepeatedValues="false" x="3" y="23" width="278" height="20" isRemoveLineWhenBlank="true" uuid="fe286061-532c-4ab2-829a-2f3112446635"/>
 				<textElement>
 					<font size="12"/>
 				</textElement>

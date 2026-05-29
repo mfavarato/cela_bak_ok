@@ -162,4 +162,8 @@
     <name>TagFileAjaxRoom</name>
     <path>/WEB-INF/tags/TagFileAjaxRoom.tag</path>
     </tag-file>
+    <tag-file>
+    <name>TagFileAjaxFloor</name>
+    <path>/WEB-INF/tags/TagFileAjaxFloor.tag</path>
+    </tag-file>
 </taglib>

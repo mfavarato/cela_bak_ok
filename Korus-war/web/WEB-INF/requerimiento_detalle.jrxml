@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="requerimiento_detalle" pageWidth="595" pageHeight="842" columnWidth="550" leftMargin="25" rightMargin="20" topMargin="20" bottomMargin="20" uuid="55ec5864-6fac-442f-8bb8-4e45b2932dd3">
-	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.zoom" value="1.4641000000000008"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="0"/>
+	<property name="ireport.y" value="1"/>
 	<parameter name="numped" class="java.lang.Integer"/>
 	<parameter name="fecha" class="java.util.Date" isForPrompting="false"/>
 	<queryString>
-		<![CDATA[SELECT m.nomPro,a.canped,t.ticketId,p.corta,
+		<![CDATA[SELECT m.nomPro,a.canped,t.ticketId,p.corta,m.precio,
 case a.estado  when '0' then 'Pendiente'  when '1' then 'Atendidio'  when '2' then 'Eliminado'  end as estado
 FROM ticket_actividad a
 INNER JOIN ticket t ON t. ticketId=a.ticketid
@@ -28,14 +28,15 @@ ORDER BY p.corta,m.nomPro]]>
 	<field name="corta" class="java.lang.String">
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
-	<field name="estado" class="java.lang.String">
+	<field name="precio" class="java.lang.Float">
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
+	<field name="estado" class="java.lang.String"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
 	<title>
-		<band height="54" splitType="Stretch">
+		<band height="55" splitType="Stretch">
 			<textField pattern="">
 				<reportElement x="291" y="11" width="133" height="20" uuid="f015080f-e547-432e-a0d6-94d4497d246c"/>
 				<textFieldExpression><![CDATA[String.format ("%010d", $P{numped})]]></textFieldExpression>
@@ -60,21 +61,7 @@ ORDER BY p.corta,m.nomPro]]>
 	<columnHeader>
 		<band height="22" splitType="Stretch">
 			<staticText>
-				<reportElement mode="Opaque" x="365" y="0" width="61" height="20" backcolor="#CCCCCC" uuid="f61e3ebe-6117-498f-8a6c-6a50f0976366"/>
-				<box>
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[Cantidad]]></text>
-			</staticText>
-			<staticText>
-				<reportElement mode="Opaque" x="0" y="0" width="126" height="20" backcolor="#CCCCCC" uuid="88dc2a46-3d56-402e-9139-e6dae28f1a40"/>
+				<reportElement mode="Opaque" x="0" y="0" width="97" height="20" backcolor="#CCCCCC" uuid="88dc2a46-3d56-402e-9139-e6dae28f1a40"/>
 				<box>
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="1.0"/>
@@ -88,7 +75,7 @@ ORDER BY p.corta,m.nomPro]]>
 				<text><![CDATA[Punto de Venta]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="126" y="0" width="239" height="20" backcolor="#CCCCCC" uuid="921f60d6-2132-437b-935c-4589f23c0676"/>
+				<reportElement mode="Opaque" x="100" y="0" width="269" height="20" backcolor="#CCCCCC" uuid="921f60d6-2132-437b-935c-4589f23c0676"/>
 				<box>
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="1.0"/>
@@ -102,7 +89,7 @@ ORDER BY p.corta,m.nomPro]]>
 				<text><![CDATA[Material]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="426" y="0" width="52" height="20" backcolor="#CCCCCC" uuid="02581d15-0b12-4b9e-bfd3-58888c4cb3f2"/>
+				<reportElement mode="Opaque" x="371" y="0" width="38" height="20" backcolor="#CCCCCC" uuid="02581d15-0b12-4b9e-bfd3-58888c4cb3f2"/>
 				<box>
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="1.0"/>
@@ -116,7 +103,7 @@ ORDER BY p.corta,m.nomPro]]>
 				<text><![CDATA[Ticket]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="478" y="0" width="52" height="20" backcolor="#CCCCCC" uuid="35d5f036-d3e4-4825-a53a-1e1024cc2c7e"/>
+				<reportElement mode="Opaque" x="490" y="0" width="53" height="20" backcolor="#CCCCCC" uuid="35d5f036-d3e4-4825-a53a-1e1024cc2c7e"/>
 				<box>
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="1.0"/>
@@ -127,31 +114,70 @@ ORDER BY p.corta,m.nomPro]]>
 				<textElement textAlignment="Center">
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[Estado]]></text>
+				<text><![CDATA[Total]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="408" y="0" width="51" height="20" backcolor="#CCCCCC" uuid="f61e3ebe-6117-498f-8a6c-6a50f0976366"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cantidad]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="459" y="0" width="31" height="20" backcolor="#CCCCCC" uuid="4db991c2-eb86-4067-9a32-d7e5bbcb9438"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[P.U.]]></text>
 			</staticText>
 		</band>
 	</columnHeader>
 	<detail>
 		<band height="22" splitType="Stretch">
 			<textField>
-				<reportElement x="0" y="0" width="126" height="20" uuid="533dfb10-852c-41ad-94a9-24d3a97c1335"/>
+				<reportElement x="0" y="0" width="97" height="20" uuid="533dfb10-852c-41ad-94a9-24d3a97c1335"/>
 				<textFieldExpression><![CDATA[$F{corta}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="126" y="0" width="239" height="20" uuid="d1c732c3-70ec-4c26-bd13-ba91a1f84c87"/>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="100" y="0" width="269" height="20" uuid="d1c732c3-70ec-4c26-bd13-ba91a1f84c87"/>
 				<textFieldExpression><![CDATA[$F{nomPro}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="365" y="0" width="59" height="20" uuid="2fc36afc-8b20-44a4-a3e3-5f4547259147"/>
-				<textFieldExpression><![CDATA[$F{canped}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="426" y="0" width="52" height="20" uuid="db04c007-49be-42e9-8c83-9c9dbf8feb4d"/>
+				<reportElement x="369" y="0" width="38" height="20" uuid="db04c007-49be-42e9-8c83-9c9dbf8feb4d"/>
+				<textElement textAlignment="Right"/>
 				<textFieldExpression><![CDATA[$F{ticketId}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="481" y="0" width="52" height="20" uuid="5187d67f-8853-42e0-a674-c44406542735"/>
-				<textFieldExpression><![CDATA[$F{estado}]]></textFieldExpression>
+			<textField pattern="" isBlankWhenNull="false">
+				<reportElement mode="Transparent" x="414" y="0" width="34" height="20" forecolor="#000000" backcolor="#FFFFFF" uuid="2fc36afc-8b20-44a4-a3e3-5f4547259147"/>
+				<textElement textAlignment="Right" verticalAlignment="Top" rotation="None" markup="none">
+					<font fontName="SansSerif" size="10" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{canped}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement x="459" y="0" width="28" height="20" uuid="8f205bf2-d1ad-4579-b95f-3db153fb438c"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{precio}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement x="490" y="0" width="51" height="20" uuid="3da55b48-4794-4732-8e87-682a4463729e"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{precio}*$F{canped}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

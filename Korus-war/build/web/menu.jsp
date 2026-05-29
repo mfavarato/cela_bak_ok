@@ -22,7 +22,6 @@
 <jsp:setProperty name="usuario" property="usuarioId" value="${param.usuarioID}" />
 --%>
 <c:set target="${usuario}" property="usuarioId" value="${sessionScope.usuarioId}"/>
-
 <html>
     <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
@@ -70,6 +69,7 @@
                     </ul>
                     </c:when>
                     <c:otherwise>
+                        <a href='titulo.jsp?titulo=<c:out value="${opcion.descripcion}"/>' target='titulo' >
                         <a  href='<c:out value="${opcion.url}"/>?titulo=<c:out value="${opcion.descripcion}"/>&modulo=<c:out value="${modulo.moduloId}"/>' target='body' >
                             <c:out value="${opcion.descripcion}"/>                              
                         </a>

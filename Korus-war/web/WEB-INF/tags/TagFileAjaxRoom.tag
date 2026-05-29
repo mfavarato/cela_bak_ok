@@ -19,6 +19,8 @@
                 jsonContent = eval('(' + jsonRaw + ')');
             } 
         }); 
+        document.getElementById(cmb_floor).innerHTML = "";        
+        document.getElementById(cmb_floor).options[0]=new Option('--TODOS--', 0 , false, false);        
         for (i = 0; i < jsonContent.floors.length; i++) {  
             document.getElementById(cmb_floor).options[i+1]=new Option(jsonContent.floors[i].descripcion, jsonContent.floors[i].floorId , false, false);
         }

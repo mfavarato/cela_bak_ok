@@ -13,15 +13,19 @@ import javax.servlet.http.HttpSession;
  *
  * @author user
  */
-public class Titulo {
+public  class Titulo {
     
-private String nombre; 
+public static String nombre; 
+public String titulo; 
 
-    public void cargaTitulo(HttpServletRequest request, HttpServletResponse response, HttpSession session) {
-        
+    public void cargaTitulo(HttpServletRequest request, HttpServletResponse response, HttpSession session) {        
          nombre=request.getParameter("titulo");
+         titulo=request.getParameter("titulo");
+    }
+    public static String getNombre() {
+        return nombre;
     }
     public String getTitulo() {
-        return nombre;
+        return titulo;
     }
 }

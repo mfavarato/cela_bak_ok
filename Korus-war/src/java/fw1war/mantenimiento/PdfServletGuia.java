@@ -90,7 +90,7 @@ public class PdfServletGuia extends HttpServlet{
         
         byte[] bytes = null;
         notcab = notcabFacadeLocal.find(alm, cla, num);
-        maealm =  maealmFacadeLocal.find(cia,alm);
+        maealm =  maealmFacadeLocal.find(alm);
         ptovta =  ptovtaFacadeLocal.find(Integer.parseInt(pdv));
         usuario = usuarioFacadeLocal.findByUsuario(ptovta.getCentrocentroId().getContactoId1());
         String fecha     = sdf.format(notcab.getFecDoc());
@@ -139,7 +139,7 @@ public class PdfServletGuia extends HttpServlet{
         try
         {
             Connection conexion = null;
-            Class.forName("com.mysql.jdbc.Driver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             List<datos.general.T_TABDET> host= tabdetFacadeLocal.findFilas("HOST");
             conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/korus","root","master");                    
             // 2 copias

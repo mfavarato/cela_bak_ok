@@ -95,7 +95,7 @@
                         <br><br>            
                          <center><table  CELLSPACING=10 cellpadding=10 border="0" width="100%">
                         <img class="center" src="${pageContext.request.contextPath}/images/camara_1.jpg"  onclick="document.getElementById('files').click();" >
-                        <br><input  style="display:none" type="file" id="files" name="files[]" multiple accept="image/jpg,image/bmp,image/jpeg" />
+                        <br><input type="file" id="files" name="files[]" multiple accept="image/jpg,image/bmp,image/jpeg" />
                         </table>                        
                     </div>
                     <c:forEach var="row" items="${ticket.fotos}">

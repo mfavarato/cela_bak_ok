@@ -98,7 +98,7 @@
                         <tr>  
                             <td align="center"  ><font style="font-size:54px; color:#FFFFFF" >Fecha de atencion
                             <td colspan="3"  align="center" ><font style="font-size:54px; color:#FFFFFF" > 
-                            <input type="date" id="dat_atencion" name="dat_atencion" style="font-size:52px;" value="<fmt:formatDate type="date" dateStyle="full" timeStyle="short" value="${empty ticket.ticket.fecprog ? now : ticket.ticket.fecprog}" pattern="yyyy-MM-dd" />" >                        <tr>
+                            <input type="date" id="dat_atencion" name="dat_atencion" style="font-size:52px;" value="<fmt:formatDate type="date" dateStyle="full" timeStyle="short" value="${empty ticket.ticket.fecprog ? now : ticket.ticket.fecprog}" pattern="yyyy-MM-dd" />" >     <tr>
                             <td align="center" onclick ="categoriaSola(${ticket.ticket.categoriaId});" title="" ><font style="font-size:50px; color:#FFFFFF" >Grupo&nbsp;&nbsp;
                             <td align="center" ><font style="font-size:50px; color:#FFFFFF" >Actividad
                             <td align="center" ><font style="font-size:50px; color:#FFFFFF" >Cant.

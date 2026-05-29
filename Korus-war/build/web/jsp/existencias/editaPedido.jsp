@@ -139,8 +139,11 @@
         <br><br>
         <input type="submit"  id="btn_aceptar"  name="btn_aceptar" value="ACEPTAR" style="color: blue;" >
         &nbsp;&nbsp;<input type="button" id="btn_cancelar"  name="btn_cancelar" value="CANCELAR" onclick='cancelar()' style="color: red;">
-        &nbsp;&nbsp;<input type="button" id="btn_imprimir"  name="btn_imprimir" value="IMPRIMIR"  onclick="$('#loading').show();imprimir()"  style="color: greenyellow;">
+        &nbsp;&nbsp;<input type="button" id="btn_imprimir"  name="btn_imprimir" value="RESUMEN"  onclick="$('#loading').show();imprimir()"  style="color: greenyellow;">
         &nbsp;&nbsp;<input type="button" id="btn_imprimir"  name="btn_detalle" value="DETALLE"  onclick="$('#loading').show();detalle()"  style="color: greenyellow;">
+        &nbsp;&nbsp;<input type="checkbox" id="sw" name="sw"  > &nbsp;&nbsp;EXCEL
+        <br><br>
+        
         <div id="loading" style="display:none"><center>
          &nbsp;&nbsp;<img src="../../images/enProceso.gif" height="40" width="40"  >
         </div>
@@ -156,10 +159,12 @@
             location.replace('listaPedido.jsp');
         }
         function imprimir(){
-            location.replace('<c:out value="${pageContext.request.contextPath}" />/JasperPdfRequerimiento?&numped=<c:out value="${pedido.numped}"/>');
+            var sw = document.getElementById("sw").checked;
+            location.replace('<c:out value="${pageContext.request.contextPath}" />/JasperPdfRequerimiento?sw='+sw+'&numped=<c:out value="${pedido.numped}"/>');
         }
         function detalle(){
-            location.replace('<c:out value="${pageContext.request.contextPath}" />/JasperPdfRequerimientoDetalle?&numped=<c:out value="${pedido.numped}"/>');
+            var sw = document.getElementById("sw").checked;
+            location.replace('<c:out value="${pageContext.request.contextPath}" />/JasperPdfRequerimientoDetalle?sw='+sw+'&numped=<c:out value="${pedido.numped}"/>');
         }
         function editaCantidad(elemento,id){
             var pars = 'canate='+elemento.value+'&id='+id;   

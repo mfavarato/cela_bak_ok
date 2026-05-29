@@ -246,7 +246,7 @@ public class Calendario {
 
         try {
         //pedido = request.getParameter("pedido");
-        almacenes=t_maealmFacadeLocal.findAll(cia);
+        almacenes=t_maealmFacadeLocal.findAll();
         productos=t_maeproFacadeLocal.findAll();
             //borra todo el pedido
             necesidades = t_necesidadFacadeLocal.findByPedido(pedido);

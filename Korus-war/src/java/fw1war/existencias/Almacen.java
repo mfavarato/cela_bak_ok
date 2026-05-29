@@ -39,7 +39,7 @@ public class Almacen {
                 t_maealm = new datos.existencias.T_MAEALM();
                 modo = "Nuevo";
             } else {
-                t_maealm = t_maealmFacadeLocal.find(cia,cod);
+                t_maealm = t_maealmFacadeLocal.find(cod);
                 modo = "Editar";
             }
 
@@ -63,10 +63,10 @@ public class Almacen {
             
 
             if (t_maealm.getCodAlm()== null || t_maealm.getCodAlm().equals("")) {
-                t_maealmFacadeLocal.create(cia,t_maealm);
+                t_maealmFacadeLocal.create(t_maealm);
                 siguientePagina = "listaAlmacen.jsp?resultadoEditar=1";
             } else {
-                t_maealmFacadeLocal.edit(cia,t_maealm);
+                t_maealmFacadeLocal.edit(t_maealm);
                 siguientePagina = "listaAlmacen.jsp?resultadoEditar=2";
             }
             response.sendRedirect(siguientePagina);
@@ -77,9 +77,9 @@ public class Almacen {
     public void procesaBorrar(HttpServletRequest request, HttpServletResponse response, HttpSession session) {
         try {
 
-            datos.existencias.T_MAEALM t_maealmBorrar = t_maealmFacadeLocal.find(cia,Integer.parseInt(request.getParameter("cod")));
+            datos.existencias.T_MAEALM t_maealmBorrar = t_maealmFacadeLocal.find(Integer.parseInt(request.getParameter("cod")));
             if (t_maealmBorrar != null && t_maealmBorrar.getCodAlm()!= null && !t_maealmBorrar.getCodAlm().equals("")) {
-                t_maealmFacadeLocal.remove(cia,t_maealmBorrar);
+                t_maealmFacadeLocal.remove(t_maealmBorrar);
                 request.setAttribute("mensaje", "El almacen fue eliminado");
             }
 
@@ -92,7 +92,7 @@ public class Almacen {
         return modo;
     }
     public List getT_maealms() {
-        List<datos.existencias.T_MAEALM> t_maealms = t_maealmFacadeLocal.findAll(cia);
+        List<datos.existencias.T_MAEALM> t_maealms = t_maealmFacadeLocal.findAll();
         return t_maealms;
     }
     public datos.existencias.T_MAEALM getT_maealm() {

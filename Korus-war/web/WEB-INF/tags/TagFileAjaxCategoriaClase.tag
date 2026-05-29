@@ -14,7 +14,6 @@
         var cmb_tipo='${tipo}';
         var url = '../utiles/tipoincidente.jsp'; 
         var pars = 'claseId='+cmb_clase; 
-        //alert(pars); ok
         
     // perfecto
         new Ajax.Request( url, { method: 'get',asynchronous: false,parameters: pars, 

@@ -23,7 +23,7 @@
     
     <body>
     <br><center><h2>Reembolsable<c:out value="${periodo.modo}"/></h2></center>
-        <form action="${pageContext.request.contextPath}/PdfReembolsable" onsubmit="return enviarFormulario();" >
+        <form action="${pageContext.request.contextPath}/JasperReembolsable" onsubmit="return enviarFormulario();" >
             <center>
                 <table border="1" width="500px" class="tabla_detalle">
                     <tr><center>
@@ -34,8 +34,9 @@
                         <label for="FromDate"> Hasta:</label>
                         <input required type="date" id="hasta" name="hasta" />
                     <tr>
-                            <td align="middle">
-                        <input  type="submit" id="btn_aceptar"  name="btn_aceptar" value="ACEPTAR" style="font-size:18px; color:red"  onclick="$('#loading').show(); $('#mensaje').hide();  "/>
+                        <td align="middle">
+                                    <input type="submit" id="btn_aceptar" name="btn_aceptar" value="ACEPTAR" style="font-size:18px; color:red"   onclick="$('#loading').show(); $('#mensaje').hide();  "/>
+                        &nbsp;&nbsp;<input type="submit" id="btn_excel"   name="btn_excel"   value="EXCEL"   style="font-size:18px; color:green" onclick="$('#loading').show(); $('#mensaje').hide();  "/>
                         &nbsp;&nbsp;<input type="button" id="btn_cancelar"  name="btn_cancelar" value="CANCELAR" onclick='cancelar()' style="font-size:18px; color:blue" >
                     </tr>
                 </table>

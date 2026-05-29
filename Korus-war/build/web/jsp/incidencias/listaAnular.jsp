@@ -29,7 +29,7 @@
         <%@ include file="/WEB-INF/jspf/js.jspf" %>
         <%@ include file="/WEB-INF/jspf/css.jspf" %>
     </head>
-    <center><h2>${titulo.titulo}</h2>
+        <center><h2>${titulo.titulo}</center>
         <center><font color=red><strong><c:out value="${mensaje}"/></strong></font>
         <input type="button" id="btn_cancelar"  name="btn_cancelar" value="SALIR" onclick='cancelar()' style="color: red;">
         &nbsp;&nbsp;<input type="button" id="btn_excel"  name="btn_excel" value="EXCEL" onclick='generate_excel("my-table-sorter")'  style="color: green;" >
@@ -51,34 +51,36 @@
              <button type="button" class="reset">Reset</button> <!-- targeted by the "filter_reset" option -->
           </form>
         </div>
+        <div class="wrapper loading">
             <table id="my-table-sorter" class="tablesorter" style="width: 100%" > 
               <thead>
                 <tr  class='tabla_simple_cabecera' >
-                    <th  class="filter-select" align="center" width="20%"  >${alias.getCodespe('place')}</th>
-                    <th  class="filter-select" align="center" width="5%"  >${alias.getCodespe('room')}</th>
-                    <th  class="filter-select" align="center" width="10%"  >${alias.getCodespe('floor')}</th>
-                    <th align="center" width="6%"  >Ticket</th>
-                    <th class="filter-select" align="center" width="20%" >${alias.getCodespe('incidencia')}</th>
-                    <th  data-sorter="shortDate" data-date-format="ddmmyyyy" align="center" width="8%"  >Registro</th>
-                    <th  class="filter-select" align="center" width="10%"  >Estado</th>
-                    <th  class="filter-select" align="center" width="10%"  >Usuario</th>
+                    <th  class="filter-select" align="center" width="15%"  >${alias.getCodespe('place')}</th>
+                    <th  class="filter-select" align="center" width="10%"  >${alias.getCodespe('room')}</th>
+                    <th  class="filter-select" align="center" width="15%"  >${alias.getCodespe('floor')}</th>
+                    <th align="center" width="5%"  >Ticket</th>
+                    <th  data-sorter="shortDate" data-date-format="ddmmyyyy" align="center" width="5%"  >Registro</th>
+                    <th class="filter-select" align="center" width="20%" >Incidencia</th>
+                    <th align="center" width="20%" >Observacion</th>
+                    <th class="filter-select" align="center" width="10%" >Estado</th>
               </tr>
                 </thead> 
                 <tbody> 
                     <c:forEach var="row" items="${ticket.anular}">
-                <tr>
+                    <tr>
                     <td ><c:out value="${row[0]}"/></td> 
                     <td ><c:out value="${row[1]}"/></td> 
                     <td ><c:out value="${row[2]}"/></td> 
                     <td ><a href='editaAnular.jsp?titulo=<c:out value="${titulo.titulo}"/>&cod=<c:out value="${row[3]}" />' > ${row[3]}  </td>
-                    <td ><c:out value="${row[4]}"/></td> 
                     <td><fmt:formatDate type = "date"  pattern="dd-MM-yyyy"  value="${row[6]}" /></td>
+                    <td ><c:out value="${row[4]}"/></td> 
+                    <td ><c:out value="${row[5]}"/></td> 
                     <td ><c:out value="${row[9]}"/></td> 
-                    <td ><c:out value="${row[10]}"/></td> 
-                </tr>           
-            </c:forEach>
+                    </tr>           
+                    </c:forEach>
                 </tbody> 
             </table>
+        </div>
         <!-- pager -->
         <div id="pager" class="pager">
           <form>

@@ -105,11 +105,17 @@
                         </td>
                     </tr>
                     <tr>
+                        <td nowrap valign="top"  class="tabla_detalle_columna_izquierda">Precio de Lista</td>
+                        <td>
+                            <input required type="text" id="txt_producto_precio_lista" name="txt_producto_precio_lista" size="7" maxlength="255"  value="<c:out value="${producto.t_maepro.preciario}"/>" > SOLES
+                        </td>
+                    </tr>
+                    <tr>
                         <td nowrap valign="top"  class="tabla_detalle_columna_izquierda">Afecto IGV</td>
                         <td>
                             <select id="txt_producto_afecto" name="txt_producto_afecto">
-                                <option value="${producto.t_maepro.afectoIGV}" >SI</option>
-                                <option value="${producto.t_maepro.afectoIGV}" >NO</option>
+                                <option ${'S' == producto.t_maepro.afectoIGV ? 'selected="selected"' : ''}  value="S" >SI</option>
+                                <option ${'N' == producto.t_maepro.afectoIGV ? 'selected="selected"' : ''}  value="N" >NO</option>
                             </select>
                         </td>
                     </tr>

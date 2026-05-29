@@ -2,7 +2,7 @@
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="orden" pageWidth="595" pageHeight="842" columnWidth="587" leftMargin="3" rightMargin="5" topMargin="14" bottomMargin="20" uuid="7eb076ae-1557-4432-9a66-4993058fe666">
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="6"/>
+	<property name="ireport.y" value="0"/>
 	<style name="table">
 		<box>
 			<pen lineWidth="1.0" lineColor="#000000"/>
@@ -51,6 +51,7 @@
 	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
 		<defaultValueExpression><![CDATA["D:\\Cela_bak\\Korus-war\\web\\WEB-INF\\"]]></defaultValueExpression>
 	</parameter>
+	<parameter name="ptovtas" class="java.util.List" isForPrompting="false"/>
 	<queryString>
 		<![CDATA[SELECT
      incidencia.descripcion AS incidencia_descripcion,
@@ -99,12 +100,13 @@ FROM `ptovta` ptovta
         ELSE
 	     ticket.`fecFin`  >= $P{desde} AND ticket.`fecFin` <= $P{hasta}
         END
-  AND (centro.`centroId` = $P{place} OR $P{place} = 0)
-  AND (floor.`floorId`   = $P{brand} OR $P{brand} = 0)
-  AND (room.`roomId`     = $P{room}  OR $P{room} = 0)
-  AND (ticket.`categoriaId`    = $P{categoria}  OR $P{categoria} = 0)
+  AND (centro.`centroId`  = $P{place}   OR $P{place} = 0)
+  AND (floor.`floorId`    = $P{brand}   OR $P{brand} = 0)
+  AND (room.`roomId`      = $P{room}    OR $P{room}  = 0)
+  AND ($X{IN, ptovta.`ptovtaId`, ptovtas})
+  AND (ticket.`categoriaId`    = $P{categoria} OR $P{categoria} = 0)
   AND ticket.`estado_estadoId` = $P{estado}
-  AND  ptovta.`contrato` ='si'
+  AND ptovta.`contrato` ='si'
   AND ticket.`categoriaId`!=6]]>
 	</queryString>
 	<field name="incidencia_descripcion" class="java.lang.String"/>
@@ -146,11 +148,11 @@ FROM `ptovta` ptovta
 	<pageHeader>
 		<band height="92" splitType="Stretch">
 			<staticText>
-				<reportElement x="219" y="13" width="118" height="25" uuid="60bc1325-ee0d-4d95-9500-abb02297e9af"/>
+				<reportElement x="196" y="13" width="219" height="25" uuid="60bc1325-ee0d-4d95-9500-abb02297e9af"/>
 				<textElement textAlignment="Center">
 					<font size="16" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Incidentes]]></text>
+				<text><![CDATA[Reporte de Incidencias          ]]></text>
 			</staticText>
 			<image scaleImage="RetainShape" hAlign="Left" vAlign="Top">
 				<reportElement mode="Transparent" x="6" y="3" width="96" height="80" forecolor="#000000" backcolor="#FFFFFF" uuid="f3e1e18e-7244-46b8-ac98-d598fe84ab22"/>

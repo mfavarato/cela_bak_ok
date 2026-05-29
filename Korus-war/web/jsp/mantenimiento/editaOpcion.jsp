@@ -5,6 +5,7 @@
 --%>
 
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<a href="editaOpcion.jsp"></a>
 <%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@taglib prefix="general" uri="/WEB-INF/tlds/general"  %>
 <%@taglib prefix="generalFiles" uri="/WEB-INF/tlds/generalFiles"  %> 

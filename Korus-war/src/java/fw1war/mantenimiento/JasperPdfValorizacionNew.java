@@ -57,11 +57,7 @@ public class JasperPdfValorizacionNew extends HttpServlet {
       throws ServletException, IOException
   {
         String database;
-        if ( ciaName.equals("cela"))   {
-            database="cela";
-        }else{
-            database="loreal";
-        }
+        database=ciaName;
       ServletOutputStream servletOutputStream = response.getOutputStream();
       String myPath =  getServletContext().getRealPath("/WEB-INF/valorizacion_new.jasper");
       byte[] bytes = null;
@@ -90,7 +86,7 @@ public class JasperPdfValorizacionNew extends HttpServlet {
             //conexion
 ///          
             Connection conexion = null;
-            Class.forName("com.mysql.jdbc.Driver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             List<datos.general.T_TABDET> host= tabdetFacadeLocal.findFilas("HOST");
             //conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/korus","root","master");                    
             conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/"+database,"root","master");

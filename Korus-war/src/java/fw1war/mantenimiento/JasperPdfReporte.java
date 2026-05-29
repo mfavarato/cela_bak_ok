@@ -48,12 +48,8 @@ public class JasperPdfReporte extends HttpServlet {
     try
     {
         String database;
-        if ( ciaName.equals("cela"))   {
-            database="cela";
-        }else{
-            database="loreal";
-        }
-        
+        database=ciaName;
+
         ServletOutputStream servletOutputStream = response.getOutputStream();
         String myPath =  getServletContext().getRealPath("/WEB-INF/reporte.jasper");
         byte[] bytes = null;
@@ -68,7 +64,7 @@ public class JasperPdfReporte extends HttpServlet {
                 try
                 {
                     Connection conexion = null;
-                    Class.forName("com.mysql.jdbc.Driver");
+                    Class.forName("com.mysql.cj.jdbc.Driver");
                     List<datos.general.T_TABDET> host= tabdetFacadeLocal.findFilas("HOST");
                     conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/"+database,"root","master");                    
                     bytes = JasperRunManager.runReportToPdf(myPath, parametros, conexion);

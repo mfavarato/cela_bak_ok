@@ -40,6 +40,9 @@
         <center><font color=red><strong><c:out value="${mensaje}"/></strong></font></center>
         <br><center><input type="button" id="btn_nuevo"  name="btn_nuevo" value="NUEVO"  onclick="$('#loading').show(); nuevo(); "  style="color:blue ;font-size:64px;"  >
         &nbsp;&nbsp;<input type="button" id="btn_atender"  name="btn_atender" value="ATENDER"  onclick="$('#loading').show(); atender(); "  style="color:gold ;font-size:64px;"  >
+<%-- 
+        &nbsp;&nbsp;<input type="button" id="btn_atender"  name="btn_atender" value="RECEPCION"  onclick="$('#loading').show(); recepcion(); "  style="color:#00ff00 ;font-size:64px;"  >
+--%> 
         &nbsp;&nbsp;<input type="button" id="btn_cancelar"  name="btn_cancelar" value="SALIR"  onclick="$('#loading').show(); cancela(); "  style="color:red ;font-size:64px;"  >
             <center><br><br>
         <table id="my-table-sorter" class="tablesorter" border=0 cellspacing="8" style="width: 100%; font-size:42px;" > 
@@ -74,6 +77,9 @@
         }
         function atender(){
             location.replace('listaAtender.jsp?ptoVtaId=<c:out value="${sessionScope.ptoVtaId}"/>' );
+        }
+        function recepcion(){
+            location.replace('listaRecepcion.jsp?ptoVtaId=<c:out value="${sessionScope.ptoVtaId}"/>' );
         }
     </script>
 </html>

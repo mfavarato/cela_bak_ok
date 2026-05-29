@@ -55,7 +55,7 @@ FROM
 	<title>
 		<band height="50" splitType="Stretch">
 			<staticText>
-				<reportElement x="196" y="12" width="191" height="20" uuid="7038bdbd-45df-4f54-8e7d-d439da318e5e"/>
+				<reportElement x="153" y="12" width="191" height="20" uuid="7038bdbd-45df-4f54-8e7d-d439da318e5e"/>
 				<textElement textAlignment="Center">
 					<font isBold="true"/>
 				</textElement>
@@ -67,9 +67,16 @@ FROM
 				<textFieldExpression><![CDATA[$P{fecha}]]></textFieldExpression>
 			</textField>
 			<textField pattern="">
-				<reportElement x="387" y="12" width="133" height="20" uuid="902c9bdc-2418-4c92-a24b-5351ba5287ef"/>
+				<reportElement x="344" y="12" width="133" height="20" uuid="902c9bdc-2418-4c92-a24b-5351ba5287ef"/>
 				<textFieldExpression><![CDATA[String.format ("%010d", $P{numped})]]></textFieldExpression>
 			</textField>
+			<staticText>
+				<reportElement x="175" y="30" width="68" height="20" uuid="8d692fa3-a651-4e99-8588-257b1144d5c6"/>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[RESUMEN]]></text>
+			</staticText>
 		</band>
 	</title>
 	<pageHeader>

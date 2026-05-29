@@ -105,6 +105,7 @@ public class Producto {
             t_maepro.setEstado(request.getParameter("txt_producto_estado"));
             t_maepro.setTiptransac(x1+x2+x3+x4);
             t_maepro.setCosuni(Float.parseFloat(request.getParameter("txt_producto_costo")));
+            t_maepro.setPreciario(Float.parseFloat(request.getParameter("txt_producto_precio_lista")));
 
             if (t_maepro.getCodPro()== null || t_maepro.getCodPro().equals("")) {
                 int sec  = t_maeproFacadeLocal.secuencia(tippro);

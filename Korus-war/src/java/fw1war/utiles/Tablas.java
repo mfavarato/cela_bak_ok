@@ -167,8 +167,9 @@ public Tablas() {
         ticketActividad.setTipServId(new Tipserv(tipServId));
         ticketActividad.setCanped(cantidad);
         ticketActividad.setFecdiag(new Date());
+        ticketActividad.setFecrecep(new Date());
+        ticketActividad.setPrecio(0.0);        
         ticketActividad.setEstado("0"); // pendiente de compra
-        
         ticketActividadFacadeLocal.creaActividad(ticketActividad);
     }    
     public void eliminaActividad(HttpServletResponse response, String titulo, Integer ticketactividadlId , String ticketId) throws IOException {
@@ -236,7 +237,6 @@ public Tablas() {
         }
         return new JSONObject().put("rooms", jsonRooms).toString();
     }
-    
     public String getJsonFloors(String desde, String hasta) throws JSONException {
         List<Floor> floors  = ticketFacadeLocal.distinctFloors(desde, hasta);
         JSONArray jsonFloors = new JSONArray();
@@ -283,8 +283,10 @@ public Tablas() {
         List<Ptovta> ptovtas  = ptovtaFacadeLocal.findcentroRooms(centroId);
         JSONArray jsonRooms = new JSONArray();
         for (Ptovta ptovta: ptovtas) {
+            if (ptovta.getRoomroomId().getRoomId()!= null) {
             Room room = roomFacadeLocal.find(ptovta.getRoomroomId().getRoomId());
             jsonRooms.put(room.toJSONObject());
+            }
         }
         return new JSONObject().put("rooms", jsonRooms).toString();
     }
@@ -292,10 +294,20 @@ public Tablas() {
         List<Ptovta> ptovtas  = ptovtaFacadeLocal.findcentroRoomFloors(centroId, roomId);
         JSONArray jsonFloors = new JSONArray();
         for (Ptovta ptovta: ptovtas) {
+            if (ptovta.getFloorfloorId().getFloorId()!= null) {
             Floor floor = floorFacadeLocal.find(ptovta.getFloorfloorId().getFloorId());
             jsonFloors.put(floor.toJSONObject());
+            }
         }
         return new JSONObject().put("floors", jsonFloors).toString();
+    }
+    public String getJsonPtovta(String sw, int centroId, int roomId, int floorId) throws JSONException {
+        List<Ptovta>  ptovtas  = ptovtaFacadeLocal.findByFiltro(sw, centroId, roomId, floorId);
+        JSONArray jsonPtovtas = new JSONArray();
+        for (Ptovta ptovta: ptovtas) {
+            jsonPtovtas.put(ptovta.toJSONObject());
+        }
+        return new JSONObject().put("ptovta", jsonPtovtas).toString(); // "ptovta" va en el tag 
     }
     public void agregaImagen(HttpServletRequest request, HttpServletResponse response, HttpSession session) {
         try {

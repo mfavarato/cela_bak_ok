@@ -107,7 +107,7 @@ public class NotaAlmacen {
                     alm = request.getParameter("cmb_almacen");
                     cla = request.getParameter("cmb_clase");
                     //* correlativo por marca                    
-                    almacen = t_maealmFacadeLocal.find(cia,alm);                        
+                    almacen = t_maealmFacadeLocal.find(alm);                        
                     tabsec = t_tabsecFacadeLocal.findBycodlOC(almacen.getCodLoc()); //correlativo por marca
                     new_num =  tabsec.getNumSec();
                     serie   =  Integer.parseInt(tabsec.getCodSec());
@@ -254,7 +254,7 @@ public class NotaAlmacen {
         return tipos;
     }
     public List getAlmacenes() {
-        List<datos.existencias.T_MAEALM> almacenes = t_maealmFacadeLocal.findAll(cia);
+        List<datos.existencias.T_MAEALM> almacenes = t_maealmFacadeLocal.findAll();
         return almacenes;
     }
     public T_CLAMOV getClaMov() {
@@ -264,7 +264,7 @@ public class NotaAlmacen {
         this.claMov = claMov;
     }
     public String getNombreAlmacen(String codAlm) {
-        T_MAEALM  t_almacen = t_maealmFacadeLocal.find(cia,codAlm);
+        T_MAEALM  t_almacen = t_maealmFacadeLocal.find(codAlm);
         return t_almacen.getNomAlm();
     }    
     public String getNombreClase(String codCla) {

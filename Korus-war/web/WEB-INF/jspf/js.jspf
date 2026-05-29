@@ -24,3 +24,5 @@
 <script type="text/javascript" src="<c:out value="${pageContext.request.contextPath}" />/js/tiny_mce/tiny_mce.js"></script>
 <!-- Mukti-select -->
 <script type="text/javascript" src="<c:out value="${pageContext.request.contextPath}" />/js/multi-select/js/jquery.multi-select.js"></script>         
+<!-- Mukti-export-table-json-csv-txt-pdf -->
+<script type="text/javascript" src="<c:out value="${pageContext.request.contextPath}" />/js/export-table-json-csv-txt-pdf/src/tableHTMLExport.js"></script>         

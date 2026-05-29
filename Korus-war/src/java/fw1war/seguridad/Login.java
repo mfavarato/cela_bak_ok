@@ -15,15 +15,13 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import fw1war.utiles.Utiles;
 import java.io.Serializable;
-import javax.enterprise.context.SessionScoped;
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
+import javax.naming.InitialContext;
 /**
  *
  * @author Mario
  */
-@SessionScoped
-public class Login implements Serializable {    
+
+public class Login implements Serializable {   
     //Conexión
     Conexion conexion = new Conexion();
     //Facades
@@ -46,14 +44,13 @@ public class Login implements Serializable {
     
     public void procesaLogin(HttpServletRequest request, HttpServletResponse response, HttpSession session) {
         try {
-            session=request.getSession(); 
             empresaId = 1;
-            //empresaId = Integer.parseInt(request.getParameter("cmb_usuario_empresa"));
+            String pu = request.getParameter("cmb_pu");            
+            session.setAttribute("pu", pu);
             empresa = empresaFacadeLocal.findById(empresaId);
             usuario = usuarioFacadeLocal.findByUsuarioClave(request.getParameter("txt_usuario"), request.getParameter("txt_clave"));
             hostname= empresa.getHost();
             limite=empresa.getLimite();
-            
             if (usuario != null ) {
                 usuarioID =   usuario.getUsuarioId();
                 user  = usuario.getUsuario();
@@ -72,18 +69,19 @@ public class Login implements Serializable {
     }
     public void loginAndroid(HttpServletRequest request, HttpServletResponse response, HttpSession session) {
         try {
-            session=request.getSession(); 
-            empresaId = 1; // cela
-            empresa = empresaFacadeLocal.findById(empresaId);
+            empresaId = 1;
+            String pu = "cela-ejbPU";
+            session.setAttribute("pu", pu);
+            //empresa = empresaFacadeLocal.findById(empresaId);
             usuario = usuarioFacadeLocal.findByUsuarioClave(request.getParameter("txt_usuario"), request.getParameter("txt_clave"));
-            hostname= empresa.getDireccion();
+            //hostname= empresa.getDireccion();
             if (usuario != null  ) {
                 usuarioID =   usuario.getUsuarioId(); // 1
                 user  = usuario.getUsuario(); // mfavarato
                 nivel= usuario.getNivel();
-                estado = empresa.getEstado(); // 0=con flujo  1=sin flujo                
-                ciaName=empresa.getNombre();
-                breve=empresa.getBreve();
+                //estado = empresa.getEstado(); // 0=con flujo  1=sin flujo                
+                //ciaName=empresa.getNombre();
+                //breve=empresa.getBreve();
                 guardaSession(usuarioID, session);  
                 //request.setAttribute("ptoVtaId", ptoVtaId);                
                 //response.sendRedirect("listaTicket.jsp");
@@ -130,6 +128,7 @@ public class Login implements Serializable {
         session.setAttribute("limite", limite);            
         session.setAttribute("nivel", nivel);            
     }
+
     public Usuario getUsuario() {
         return usuario;
     }

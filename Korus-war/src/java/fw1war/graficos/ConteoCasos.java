@@ -162,14 +162,8 @@ public class ConteoCasos {
     public void cargaDatos(HttpServletRequest request, HttpServletResponse response, HttpSession session) {
         try {
                 
-                limite = Integer.parseInt(session.getAttribute("limite").toString());
-                if ( Login.ciaName.equals("loreal"))   {
-                    database="loreal";
-                }else if ( Login.ciaName.equals("cela")){
-                    database="cela";
-                }else{
-                    database="korus";
-                }
+            limite = Integer.parseInt(session.getAttribute("limite").toString());
+            database=Login.ciaName;
             filtro0 =  request.getParameter("radio");            
             filtro1 =  request.getParameter("cmb_estado");
             filtro2 =  request.getParameter("cmb_centro");
@@ -239,14 +233,7 @@ public class ConteoCasos {
     }
     public void cargaEditar(HttpServletRequest request, HttpServletResponse response, HttpSession session) {
         try {
-                if ( ciaName.equals("loreal"))   {
-                    database="loreal";
-                }else if ( ciaName.equals("cela")){
-                    database="cela";
-                }else{
-                    database="korus";
-                }
-
+            database=Login.ciaName;
             filtro1 =  request.getParameter("filtro1");
             filtro2 =  request.getParameter("filtro2");
             filtro3 =  request.getParameter("filtro3");
@@ -269,14 +256,7 @@ public class ConteoCasos {
     }
     public void cargaConsulta(HttpServletRequest request, HttpServletResponse response, HttpSession session) {
         try {
-                if ( ciaName.equals("loreal"))   {
-                    database="loreal";
-                }else if ( ciaName.equals("cela")){
-                    database="cela";
-                }else{
-                    database="korus";
-                }
-            
+            database=Login.ciaName;            
             filtro1 =  request.getParameter("filtro1");
             filtro2 =  request.getParameter("filtro2");
             filtro3 =  request.getParameter("filtro3");
@@ -303,7 +283,7 @@ public class ConteoCasos {
         Connection conexion = null;    
         try {
             //conexion
-            Class.forName("com.mysql.jdbc.Driver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             List<datos.general.T_TABDET> host= tabdetFacadeLocal.findFilas("HOST");
             conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/"+database,"root","master");                    
             sql1 =  "SELECT  c.descripcion as Categoria , count(*) as Numero"
@@ -346,7 +326,7 @@ public class ConteoCasos {
         Connection conexion = null;                        
         try {
             //conexion
-            Class.forName("com.mysql.jdbc.Driver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             List<datos.general.T_TABDET> host= tabdetFacadeLocal.findFilas("HOST");
             //conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/korus","root","master");                    
             conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/"+database,"root","master");                    
@@ -394,7 +374,7 @@ public class ConteoCasos {
         Connection conexion = null;                
         try {
             //conexion
-            Class.forName("com.mysql.jdbc.Driver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             List<datos.general.T_TABDET> host= tabdetFacadeLocal.findFilas("HOST");
             //conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/korus","root","master");                    
             conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/"+database,"root","master");                    
@@ -439,7 +419,7 @@ public class ConteoCasos {
         Connection conexion = null;                
         try {
             //conexion
-            Class.forName("com.mysql.jdbc.Driver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             List<datos.general.T_TABDET> host= tabdetFacadeLocal.findFilas("HOST");
             //conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/korus","root","master");                    
             conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/"+database,"root","master");                    
@@ -484,7 +464,7 @@ public class ConteoCasos {
         Connection conexion = null;                
         try {
             //conexion
-            Class.forName("com.mysql.jdbc.Driver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             List<datos.general.T_TABDET> host= tabdetFacadeLocal.findFilas("HOST");
             //conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/korus","root","master");                    
             conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/"+database,"root","master");                    
@@ -529,7 +509,7 @@ public class ConteoCasos {
         Connection conexion = null;                
         try {
             //conexion
-            Class.forName("com.mysql.jdbc.Driver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             List<datos.general.T_TABDET> host= tabdetFacadeLocal.findFilas("HOST");
             //conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/korus","root","master");                    
             conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/"+database,"root","master");                    
@@ -573,7 +553,7 @@ public class ConteoCasos {
         Connection conexion = null;                
         try {
             //conexion
-            Class.forName("com.mysql.jdbc.Driver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             List<datos.general.T_TABDET> host= tabdetFacadeLocal.findFilas("HOST");
             //conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/korus","root","master");                    
             conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/"+database,"root","master");                    

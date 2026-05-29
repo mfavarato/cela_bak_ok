@@ -60,9 +60,9 @@ public class JasperPdfReportados extends HttpServlet {
     try
     {
         String database;
-        database="cela";
+        database=ciaName;
         ServletOutputStream servletOutputStream = response.getOutputStream();
-        String myPath =  getServletContext().getRealPath("/WEB-INF/reportados.jasper");
+        String myPath =  getServletContext().getRealPath("/WEB-INF/pendientes.jasper");
         byte[] bytes = null;
         //// parametros
         if (request.getParameter("desde").equals("")) {
@@ -78,6 +78,7 @@ public class JasperPdfReportados extends HttpServlet {
         Integer categoria =  Integer.parseInt(request.getParameter("cmb_categoria"));// viene del boton siguiente
         //Integer clase = (request.getParameter("cmb_clase") == "") ? 0 : Integer.parseInt(request.getParameter("cmb_clase"));// viene del boton siguiente
         //Integer tipo = (request.getParameter("cmb_tipo") == "") ? 0 : Integer.parseInt(request.getParameter("cmb_tipo"));// viene del boton siguiente
+        String[] cmb_ptovta = request.getParameterValues("cmb_ptovta");
         
         String subtitulo= estadoFacadeLocal.find(estado).getDescripcion();
         //String order = request.getParameter("chk1");
@@ -89,6 +90,7 @@ public class JasperPdfReportados extends HttpServlet {
         parametros.put("brand",brand);
         parametros.put("estado",estado);
         parametros.put("categoria",categoria);
+        parametros.put("ptovtas",cmb_ptovta);
         //parametros.put("clase",clase);
         //parametros.put("tipo",tipo);
         parametros.put("empresa",Login.ciaName);
@@ -97,7 +99,7 @@ public class JasperPdfReportados extends HttpServlet {
                 try
                 {
                     Connection conexion = null;
-                    Class.forName("com.mysql.jdbc.Driver");
+                    Class.forName("com.mysql.cj.jdbc.Driver");
                     List<datos.general.T_TABDET> host= tabdetFacadeLocal.findFilas("HOST");
                     //conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/korus","root","master");                    
                     conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/"+database,"root","master");                    

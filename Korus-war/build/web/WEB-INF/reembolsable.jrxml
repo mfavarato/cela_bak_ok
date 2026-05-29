@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="reembolsable" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="817" leftMargin="13" rightMargin="12" topMargin="20" bottomMargin="20" uuid="d1a6c074-3c71-44e5-8c22-53fcb5a615fc">
 	<property name="ireport.zoom" value="1.5"/>
-	<property name="ireport.x" value="549"/>
-	<property name="ireport.y" value="22"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
 	<parameter name="desde" class="java.util.Date"/>
 	<parameter name="hasta" class="java.util.Date"/>
 	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
@@ -18,17 +18,22 @@
  t.fecFin,
  e.nomPro,
  a.canped,
- e.cosuni
+ e.cosuni,
+ incidencia.descripcion AS incidencia_descripcion
+
 FROM ticket_actividad a
 INNER JOIN  ticket t ON t.ticketId = a.ticketId
 INNER JOIN  ptovta p ON t.ptoVta_ptoVtaId = p.ptoVtaId
 INNER JOIN  centro c ON c.centroId = p.centro_centroId
 INNER JOIN  room   r ON r.roomId = p.room_roomId
 INNER JOIN  floor  f on f.floorId = p.floor_floorId
+INNER JOIN  ticket_actividad ticket_actividad ON t.`ticketid` = ticket_actividad.`ticketid`
+INNER JOIN `tipserv` tipserv ON tipserv.`tipServId` = ticket_actividad.`tipServId`
 INNER JOIN  tipserv_material m ON m.tipservId = a.tipServId
 INNER JOIN  exi_maepro e ON  e.codpro = m.codprod
+LEFT OUTER JOIN `incidencia` incidencia ON t.`incidenteId` = incidencia.`incidenciaId`
  WHERE t.fecFin >= $P{desde} AND t.fecFin <= $P{hasta}
- ORDER BY 1,2,3]]>
+ ORDER BY 1,2,3,4]]>
 	</queryString>
 	<field name="centro" class="java.lang.String"/>
 	<field name="room" class="java.lang.String"/>
@@ -48,6 +53,7 @@ INNER JOIN  exi_maepro e ON  e.codpro = m.codprod
 	<field name="cosuni" class="java.lang.Float">
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
+	<field name="incidencia_descripcion" class="java.lang.String"/>
 	<variable name="subtot" class="java.lang.Float">
 		<variableExpression><![CDATA[$F{canped}*$F{cosuni}]]></variableExpression>
 	</variable>
@@ -142,7 +148,7 @@ INNER JOIN  exi_maepro e ON  e.codpro = m.codprod
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[Material]]></text>
+				<text><![CDATA[Material-Actividad]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Opaque" x="684" y="3" width="49" height="27" backcolor="#CCCCCC" uuid="b462e005-3820-4bd2-aef7-0edcb0193d4f"/>
@@ -182,7 +188,7 @@ INNER JOIN  exi_maepro e ON  e.codpro = m.codprod
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="21" splitType="Stretch">
+		<band height="36" splitType="Stretch">
 			<textField>
 				<reportElement x="0" y="0" width="133" height="20" uuid="9c5e5756-f46a-4f5c-93ce-27db00f88d62"/>
 				<textElement verticalAlignment="Middle"/>
@@ -209,7 +215,7 @@ INNER JOIN  exi_maepro e ON  e.codpro = m.codprod
 				<textFieldExpression><![CDATA[$F{fecFin}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="359" y="0" width="164" height="20" uuid="1d26c95c-1137-48ec-a969-db30848a0a11"/>
+				<reportElement x="359" y="0" width="176" height="20" uuid="1d26c95c-1137-48ec-a969-db30848a0a11"/>
 				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{nomPro}]]></textFieldExpression>
 			</textField>
@@ -235,11 +241,15 @@ INNER JOIN  exi_maepro e ON  e.codpro = m.codprod
 			</textField>
 			<elementGroup>
 				<textField pattern="#,##0.00" isBlankWhenNull="true">
-					<reportElement x="525" y="0" width="43" height="20" uuid="faedbabe-9aaf-44be-a8ab-36f232c3abd6"/>
+					<reportElement x="535" y="0" width="43" height="20" uuid="faedbabe-9aaf-44be-a8ab-36f232c3abd6"/>
 					<textElement textAlignment="Right" verticalAlignment="Middle"/>
 					<textFieldExpression><![CDATA[$F{canped}]]></textFieldExpression>
 				</textField>
 			</elementGroup>
+			<textField>
+				<reportElement x="300" y="21" width="235" height="14" uuid="b6710eb3-2f77-4094-a563-ec81f947eb00"/>
+				<textFieldExpression><![CDATA[$F{incidencia_descripcion}]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
 	<summary>

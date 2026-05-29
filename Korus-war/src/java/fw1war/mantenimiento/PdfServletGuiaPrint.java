@@ -85,7 +85,7 @@ public class PdfServletGuiaPrint extends HttpServlet {
             String[] imprime= request.getParameter("imprime").split(",");
             List<String> guiasList = Arrays.asList(imprime);
             Connection conexion = null;
-            Class.forName("com.mysql.jdbc.Driver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             List<datos.general.T_TABDET> host= tabdetFacadeLocal.findFilas("HOST");
             conexion = DriverManager.getConnection("jdbc:mysql://"+host.get(0).getValor()+":3306/cela","root","master");
             formatter = new DecimalFormat("#,###,###");
@@ -103,7 +103,7 @@ public class PdfServletGuiaPrint extends HttpServlet {
                     Integer num = guia.getT_NOTCABPK().getNumMov();
                     ptovta =  ptovtaFacadeLocal.find(pdv);
                     notcab = notcabFacadeLocal.find(alm, cla, num);
-                    maealm =  maealmFacadeLocal.find(cia,alm);
+                    maealm =  maealmFacadeLocal.find(alm);
                     usuario = usuarioFacadeLocal.findByUsuario(ptovta.getCentrocentroId().getContactoId1());
                     String fecha     = sdf.format(notcab.getFecDoc());
                     String direccion = ptovta.getCentrocentroId().getDireccion();
