@@ -1,3 +1,0 @@
-<c:if test="${empty sessionScope.usuario}" >
-    <jsp:forward page="/login.jsp?msg=1" />
-</c:if>

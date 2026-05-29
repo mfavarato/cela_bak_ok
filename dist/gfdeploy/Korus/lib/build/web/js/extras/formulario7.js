@@ -1,8 +1,0 @@
-
-function postCarga(){
-    
-
-}
-function postSubmit(){
-
-}
