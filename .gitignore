@@ -4,6 +4,10 @@
 /Korus-war/build/
 /Korus-war/dist/
 /dist/
-/Korus-war/
 /nbproject/private/
 /Korus-ejb/nbproject/private/
+dist/
+Dump20171025/
+*.ear
+*.sql
+*.sql.zip
